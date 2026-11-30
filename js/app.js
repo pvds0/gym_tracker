@@ -39,7 +39,7 @@ function render() {
   view(app, ctx, ...path.match(re).slice(1), new URLSearchParams(qs || ""));
   document.querySelectorAll(".tabbar a").forEach(a => a.classList.toggle("active", a.dataset.tab === tab));
   window.scrollTo(0, scroll); lastPath = path;
-  const h1 = app.querySelector("h1"); document.title = h1 ? `${h1.textContent} · Gymboard` : "Gymboard";
+  document.title = "Gymboard"; // constant: phones use it to name (and letter) the home-screen icon
 }
 
 // --- toast ---

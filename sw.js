@@ -1,10 +1,10 @@
 // Offline support: app shell is precached; same-origin GETs are served cache-first and refreshed in the background.
-const VERSION = "gymboard-v2";
+const VERSION = "gymboard-v3";
 const SHELL = [
   "./", "index.html", "css/app.css", "manifest.webmanifest",
   "js/app.js", "js/dom.js", "js/csv.js", "js/program.js", "js/stats.js", "js/store.js", "js/timer.js", "js/charts.js",
   "js/views/common.js", "js/views/today.js", "js/views/session.js", "js/views/program.js", "js/views/exercise.js", "js/views/progress.js", "js/views/settings.js",
-  "icons/icon.svg", "icons/icon-192.png", "icons/apple-touch-icon.png",
+  "icons/icon.svg", "icons/icon-192.png", "icons/icon-512.png", "icons/apple-touch-icon.png", "icons/favicon-32.png", "icons/favicon-96.png",
   "examples/hybrid-plan.csv", "templates/program-template.csv",
 ];
 self.addEventListener("install", e => { e.waitUntil(caches.open(VERSION).then(c => c.addAll(SHELL)).then(() => self.skipWaiting())); });
