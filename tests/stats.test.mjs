@@ -42,3 +42,48 @@ test("streak counts weeks with all required sessions; optional Gym D not needed"
   delete logs[logKey("p1", 1, program.sessions[0].id)];
   assert.equal(streak(state, program, new Date(2026, 11, 2)), 1);
 });
+
+import { suggestProgression, defaultStep } from "../js/stats.js";
+import { buildSession } from "../js/program.js";
+const t = txt => txt.split(",").map(x => ({ text: x, min: parseInt(x), max: x.includes("-") ? +x.split("-")[1] : parseInt(x), amrap: x.endsWith("+") }));
+const entry = (sets, targets, extra = {}) => ({ sets, targets: t(targets), per: "", rpeMax: 8, deload: false, step: null, ...extra });
+const S = (kg, reps, rpe) => ({ kg, reps, rpe });
+
+test("progression: AMRAP set on target -> more weight next time", () => {
+  const p = suggestProgression(entry([S(57.5, 8), S(57.5, 8), S(57.5, 8), S(57.5, 8)], "8,8,8,8+"));
+  assert.deepEqual([p.up, p.kg, p.step], [true, 60, 2.5]);
+  const miss = suggestProgression(entry([S(57.5, 8), S(57.5, 8), S(57.5, 8), S(57.5, 7)], "8,8,8,8+"));
+  assert.deepEqual([miss.up, miss.kg], [false, 57.5]);
+  assert.match(miss.reason, /8\+ on the AMRAP set/);
+});
+
+test("progression: rep range needs the top of the range on every set", () => {
+  assert.equal(suggestProgression(entry([S(20, 12), S(20, 12), S(20, 11)], "8-12,8-12,8-12"), { per: "hand" }).up, false);
+  const p = suggestProgression(entry([S(20, 12), S(20, 12), S(20, 12)], "8-12,8-12,8-12"), { per: "hand" });
+  assert.deepEqual([p.up, p.kg], [true, 22]); // dumbbell >= 10 kg: +2
+  assert.equal(suggestProgression(entry([S(6, 15), S(6, 15), S(6, 15)], "12-15,12-15,12-15"), { per: "hand" }).kg, 7); // light DB: +1
+});
+
+test("progression holds: missing sets, RPE too high, easier weeks, Step 0, bodyweight", () => {
+  assert.equal(suggestProgression(entry([S(60, 8), S(60, 8)], "8,8,8")).up, false);
+  assert.equal(suggestProgression(entry([S(60, 8), S(60, 8, 9.5)], "8,8")).up, false);
+  assert.equal(suggestProgression(entry([S(60, 8)], "8"), { deloadNow: true }).up, false);
+  assert.equal(suggestProgression(entry([S(60, 8)], "8", { deload: true })).up, false);
+  assert.equal(suggestProgression(entry([S(60, 8)], "8"), { step: 0 }).up, false);
+  assert.equal(suggestProgression(entry([S("", 10)], "8")), null);
+  assert.equal(suggestProgression(entry([S(60, 8)], "8"), { step: 1.25 }).kg, 61.25);
+  assert.equal(defaultStep(100, ""), 2.5);
+});
+
+test("progression end-to-end on the example plan: bench week 2 all hit -> week 3 suggests +2.5", () => {
+  const A = program.sessions[0].id;
+  const state = { programs: [program], logs: { [logKey("p1", 2, A)]: { sets: { "bench press": [set(57.5, 8), set(57.5, 8), set(57.5, 8), set(57.5, 10)] } } } };
+  const last = exerciseHistory(state, "bench press")[0];
+  const ex = buildSession(program, A, 3).exercises.find(e => e.key === "bench press");
+  assert.equal(suggestProgression(last, { step: ex.step, per: ex.per }).kg, 60);
+  // week 7 is an easier week: hold
+  assert.equal(suggestProgression(last, { deloadNow: buildSession(program, A, 7).deload }).up, false);
+  // Bulgarian split squat uses Step 2 from the CSV
+  const B = program.sessions[1];
+  assert.equal(buildSession(program, B.id, 2).exercises.find(e => e.exercise === "Bulgarian split squat").step, 2);
+});

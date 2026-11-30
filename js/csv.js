@@ -1,6 +1,6 @@
 // CSV -> program. No DOM here, so it runs in Node tests too.
 
-export const COLUMNS = ["Session","Day","Group","Exercise","Weeks","Sets","Reps","Kg","RPE","Rest","Per","Notes"];
+export const COLUMNS = ["Session","Day","Group","Exercise","Weeks","Sets","Reps","Kg","RPE","Rest","Per","Notes","Step"];
 const DAYS = { mon:1, tue:2, wed:3, thu:4, fri:5, sat:6, sun:0 };
 const DAY_NAMES = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 export { DAY_NAMES };
@@ -159,6 +159,12 @@ export function parseProgram(text, fileName = "") {
     try { row.kg = parseRange(get("Kg"), "Kg"); } catch (e) { err("Kg", e.message); continue; }
     try { row.rpe = parseRange(get("RPE"), "RPE"); if (row.rpe && (row.rpe.bw || row.rpe.max > 10)) throw new Error(`RPE "${get("RPE")}" must be between 1 and 10.`); }
     catch (e) { err("RPE", e.message); continue; }
+    const stepTxt = get("Step").replace(",", ".");
+    if (stepTxt) {
+      const st = Number(stepTxt);
+      if (!(st >= 0) || st > 50) { err("Step", `Step "${get("Step")}" must be a weight increase in kg, e.g. 2.5 (or 0 for never).`); continue; }
+      row.step = st;
+    } else row.step = null;
     const restTxt = get("Rest");
     if (restTxt) {
       const r = parseRestSeconds(restTxt);

@@ -127,3 +127,10 @@ Files:
 4. In easier weeks every exercise drops one set. For a list like `8,8,8,8+` the last set (the AMRAP) is dropped.
 5. Gym D is optional and doesn't count against the streak.
 6. Sessions can be done on another day than planned (for example Friday). "Today" shows the planned session for the weekday and, if it's done or there is none, the first open session of the week.
+
+## Addendum 2026-11-30: automatic weight increase
+Requested by the user: "if I can do the AMRAP set with the set target, the following week will be more weight".
+- **Rule:** every target set must be reached (top of a range, the number for fixed reps, the target for an AMRAP set). Then the next session pre-fills last weight + step and shows "↑ +step kg".
+- **Holds the weight:** a set short or missing, logged RPE above the target RPE, the last log was an easier week, this week is an easier week, or bodyweight.
+- **Step:** new optional CSV column `Step` (kg). If blank: +2.5 kg, or for dumbbells (Per hand/arm) +1 kg under 10 kg and +2 kg above. `0` = never.
+- **Phase changes** (8s to 5s in week 8): the check uses the targets of the session that was logged.

@@ -5,6 +5,7 @@ Your training program, ready for the gym. Upload a program CSV and you get:
 - **Today**: this week's session for today, one tap to start.
 - **Session**: all exercises stacked top to bottom, with supersets grouped. Every set is pre-filled with the target or last time's weight; tap ✓ when you've done it.
 - **Rest timer**: starts on ✓ (after the last exercise of a superset), with ±15 s, beep and vibrate.
+- **Auto progression**: hit every target (AMRAP included) and next time the weight is pre-filled one step higher.
 - **Last time**: shown next to each exercise; tap a name for its full history and e1RM chart.
 - **Progress**: estimated 1RM per lift, PRs, weekly volume and a week streak (optional sessions don't count against it).
 - **Easier weeks**: every exercise drops its last set automatically.
@@ -71,10 +72,19 @@ UTF-8, comma- or semicolon-separated (Excel exports both). Start from `templates
 | Rest | | `90`, `1:30` | Rest in seconds. Default: 120, or 60 in a superset. |
 | Per | | `hand`, `side`, `leg`, `arm` | Weight per hand / reps per side |
 | Notes | | `3 s up, 3 s down` | Tempo, cues, swaps |
+| Step | | `2`, `1.25`, `0` | Weight added when you hit every target. If blank: +2.5 kg, or for dumbbells (Per hand/arm) +1 kg under 10 kg and +2 kg above. `0` = never increase. |
 
 ¹ Not needed when Reps is a comma list.
 
 When an exercise changes between phases, give it one row per phase (for example Bench press `2-7` with `3 × 8 + AMRAP`, and `8-12` with `5,5,5,5+`).
+
+## Automatic weight increase
+After a session where **every set reached its target**, the next time you do that exercise its weight is pre-filled with one step more, marked "↑ +2.5 kg".
+- **Rep range** (8-12): every set needs the top of the range (12).
+- **Fixed reps** (5): every set needs 5.
+- **AMRAP** (8+): the AMRAP set needs at least its target (8).
+
+The weight stays the same if a set fell short, if you logged an RPE higher than the plan's, or in an easier week. The card then says why. It's always a suggestion: type another weight whenever you like.
 
 ## Estimated 1RM
 `e1RM = kg × (1 + (reps + RIR) / 30)`, where `RIR = 10 − RPE`. It uses the RPE you logged, else the target RPE. Only sets of 1–12 reps with a weight count.

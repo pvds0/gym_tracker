@@ -159,6 +159,9 @@ h1, h2, h3 { margin: 0; letter-spacing: -0.01em; }
 .ex-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; color: var(--ink-2); font-size: 14px; margin: 6px 4px 0; font-weight: 600; }
 .ex-meta span + span::before { content: ""; }
 .ex-last { font-size: 14px; margin: 4px 4px 0; font-variant-numeric: tabular-nums; }
+.ex-up { margin: 6px 4px 0; font-size: 14px; color: var(--ok); font-weight: 600; }
+.ex-up b { background: var(--ok-soft); border-radius: 6px; padding: 2px 6px; margin-right: 2px; }
+.ex-hold { margin: 4px 4px 0; font-size: 13px; color: var(--muted); }
 .ex-notes { margin: 6px 4px 0; font-size: 14px; color: var(--ink-2); }
 .ex-notes summary { cursor: pointer; color: var(--muted); font-weight: 600; display: inline-flex; align-items: center; gap: 4px; min-height: 32px; }
 .ex-notes p { margin: 2px 0 4px; }

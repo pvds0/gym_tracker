@@ -49,6 +49,7 @@ export function exerciseHistory(state, key) {
     const sets = done.map(x => ({ kg: x.kg, reps: x.reps, rpe: x.rpe }));
     const bests = unit === "reps" ? sets.map(x => e1rm(x.kg, x.reps, x.rpe || tRpe)).filter(Boolean) : [];
     out.push({ programId, week: +week, sessionId, sessionName: built?.session.name || sessionId,
+      targets: ex?.sets || [], rpeMax: ex?.rpe?.max ?? null, deload: !!built?.deload, step: ex?.step ?? null,
       date: logDate(log) || (program && built ? isoDay(sessionDate(program, +week, built.session) || new Date()) : ""),
       sets, unit, per: ex?.per || "", name: ex?.exercise || key,
       best: bests.length ? Math.max(...bests) : null,
@@ -128,4 +129,40 @@ export function streak(state, program, today = new Date()) {
     else break;
   }
   return n;
+}
+
+/** Default weight step: dumbbells (per hand/arm) +1 kg under 10 kg, else +2 kg; everything else +2.5 kg. */
+export function defaultStep(kg, per) {
+  if (per === "hand" || per === "arm") return kg < 10 ? 1 : 2;
+  return 2.5;
+}
+
+/**
+ * Next weight for an exercise, from its last logged session (a history entry).
+ * Goes up only when every target set was reached: top of a rep range, the number itself
+ * for fixed reps, and for an AMRAP set (8+) its target (8).
+ * Returns { kg, from, up, step, reason } or null when there's no weight to work from.
+ *   up = true  -> suggest more weight
+ *   up = false -> keep the weight (reason says why)
+ */
+export function suggestProgression(last, { deloadNow = false, step = null, per = "" } = {}) {
+  if (!last || !last.sets.length) return null;
+  const weighted = last.sets.filter(s => Number(s.kg) > 0);
+  if (!weighted.length) return null; // bodyweight: nothing to add
+  const from = Number(weighted[weighted.length - 1].kg);
+  const keep = reason => ({ kg: from, from, up: false, step: 0, reason });
+  const st = step ?? last.step ?? defaultStep(from, per || last.per);
+  if (st === 0) return keep("");
+  if (deloadNow) return keep("Easier week: same weight");
+  if (last.deload) return keep("");
+  const targets = last.targets || [];
+  if (!targets.length || targets.some(t => t.max === null)) return keep(""); // no rep target to beat
+  if (last.sets.length < targets.length) return keep(`Last time ${last.sets.length}/${targets.length} sets done`);
+  const missed = targets.findIndex((t, i) => !(Number(last.sets[i].reps) >= (t.amrap ? t.min : t.max)));
+  if (missed >= 0) {
+    const t = targets[missed];
+    return keep(`Same weight until you hit ${t.amrap ? `${t.min}+ on the AMRAP set` : `${t.max} on every set`}`);
+  }
+  if (last.rpeMax && last.sets.some(s => Number(s.rpe) > last.rpeMax)) return keep(`Same weight: last time felt harder than RPE ${last.rpeMax}`);
+  return { kg: Math.round((from + st) * 100) / 100, from, up: true, step: st, reason: "All targets hit last time" };
 }
