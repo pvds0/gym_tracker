@@ -134,3 +134,9 @@ Requested by the user: "if I can do the AMRAP set with the set target, the follo
 - **Holds the weight:** a set short or missing, logged RPE above the target RPE, the last log was an easier week, this week is an easier week, or bodyweight.
 - **Step:** new optional CSV column `Step` (kg). If blank: +2.5 kg, or for dumbbells (Per hand/arm) +1 kg under 10 kg and +2 kg above. `0` = never.
 - **Phase changes** (8s to 5s in week 8): the check uses the targets of the session that was logged.
+
+## Addendum 2026-12-01: plan tweaks and rep progression
+- **Gym B:** the single-leg calf raise and the Copenhagen plank form superset B. Weeks 1-7: 3 × 20-30 s per side, short lever (knee). Weeks 8-12: 3 × 30-40 s per side, long lever (foot).
+- **Rest:** 2:30 → 2:00, 2:00 → 1:30, 3:00 → 2:30.
+- **Rep progression** in rep ranges: last reps + 1 per set, capped at the top; below the bottom → the bottom. When the weight goes up, reps restart at the bottom. Same green notice as weight. Holds in easier weeks and when the logged RPE was above target.
+- **Copy-down:** editing the reps or kg of a set copies the value to the unticked sets below it.

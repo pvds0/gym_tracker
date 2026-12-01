@@ -1,7 +1,7 @@
 import { h, icon, fmtDate, fmtSecs, toast } from "../dom.js";
 import { buildSession, sessionDate, targetText, phaseOf } from "../program.js";
 import { activeProgram, getState, getLog, updateSet, finishSession, resetSession } from "../store.js";
-import { exerciseHistory, summarizeSets, logKey, fmtKg, suggestProgression } from "../stats.js";
+import { exerciseHistory, summarizeSets, logKey, fmtKg, suggestProgression, suggestReps } from "../stats.js";
 import { startRest, primeAudio } from "../timer.js";
 import { deloadBanner } from "./common.js";
 
@@ -63,6 +63,8 @@ export function renderSession(root, ctx, week, sid) {
     const hist = exerciseHistory(getState(), ex.key).filter(x => logKey(x.programId, x.week, x.sessionId) !== key);
     const last = hist[0];
     const sugg = suggestProgression(last, { deloadNow: built.deload, step: ex.step, per: ex.per });
+    const repSugg = suggestReps(last, ex.sets, { deloadNow: built.deload, weightUp: !!sugg?.up });
+    const resetTo = repSugg && sugg?.up ? repSugg.reps.find(r => r !== null) : null;
     const unit = ex.sets[0]?.unit || "reps";
     const kgTarget = ex.kg ? (ex.kg.bw ? "Bodyweight" : `${ex.kg.text} kg`) : null;
     const meta = [targetText(ex), kgTarget, ex.rpe ? `RPE ${ex.rpe.text}` : null, `Rest ${fmtSecs(ex.rest)}`].filter(Boolean);
@@ -74,7 +76,8 @@ export function renderSession(root, ctx, week, sid) {
         ex.per ? h("span.badge", perLabel(ex.per)) : null),
       h("div.ex-meta", meta.map((m, i) => h("span", m))),
       h("div.ex-last", last ? [h("span.muted", "Last: "), summarizeSets(last.sets, last.unit), h("span.muted", ` · ${fmtDate(last.date, { day: "numeric", month: "short" })}`)] : h("span.muted", "No previous log")),
-      sugg?.up ? h("div.ex-up", h("b", `↑ +${fmtKg(sugg.step)} kg`), ` → ${fmtKg(sugg.kg)} kg · all targets hit`)
+      sugg?.up ? h("div.ex-up", h("b", `↑ +${fmtKg(sugg.step)} kg`), ` → ${fmtKg(sugg.kg)} kg · all targets hit${resetTo ? ` · reps back to ${resetTo}` : ""}`)
+        : repSugg?.up ? h("div.ex-up", h("b", "↑ +1 rep"), ` → ${repSugg.reps.map((r, i) => r ?? ex.sets[i].text).join(",")} · last time ${repSugg.last.join(",")}`)
         : sugg?.reason ? h("div.ex-hold", sugg.reason) : null,
       ex.notes ? h("details.ex-notes", h("summary", icon("info", 16), " Notes"), h("p", ex.notes)) : null);
 
@@ -83,7 +86,7 @@ export function renderSession(root, ctx, week, sid) {
       const saved = log()?.sets?.[ex.key]?.[i];
       const lastSet = last ? (last.sets[i] || last.sets[last.sets.length - 1]) : null;
       const kgVal = saved?.kg ?? (sugg?.up ? sugg.kg : lastSet && lastSet.kg !== "" && lastSet.kg != null ? lastSet.kg : (ex.kg && !ex.kg.bw ? ex.kg.min : ""));
-      const repsVal = saved?.reps ?? (target.min ?? (lastSet ? lastSet.reps : ""));
+      const repsVal = saved?.reps ?? repSugg?.reps[i] ?? (target.min ?? (lastSet ? lastSet.reps : ""));
       const kg = h("input.num", { type: "text", inputMode: "decimal", value: kgVal === null ? "" : kgVal, placeholder: ex.kg?.bw ? "BW" : "–", "aria-label": `Set ${i + 1} kg` });
       const reps = h("input.num", { type: "text", inputMode: "numeric", value: repsVal ?? "", placeholder: target.text || "–", "aria-label": `Set ${i + 1} ${unitLabel(unit)}` });
       const rpe = h("select.rpe", { "aria-label": `Set ${i + 1} RPE` }, RPES.map(v => h("option", { value: v, selected: String(saved?.rpe ?? "") === v }, v || "–")));
@@ -95,7 +98,17 @@ export function renderSession(root, ctx, week, sid) {
       const sanitize = el => { if (el.value && isNaN(Number(el.value.replace(",", ".")))) { el.value = ""; } };
       [kg, reps].forEach(el => {
         el.addEventListener("focus", () => el.select());
-        el.addEventListener("change", () => { sanitize(el); updateSet(pid, week, sid, ex.key, i, { kg: val(kg), reps: val(reps) }); });
+        el.addEventListener("change", () => {
+          sanitize(el);
+          updateSet(pid, week, sid, ex.key, i, { kg: val(kg), reps: val(reps) });
+          // copy the new value down to this exercise's unticked sets below, so you only tap ✓
+          const field = el === kg ? "kg" : "reps";
+          if (el.value === "") return;
+          allRows.filter(r => r.ex === ex && r.i > i && !r.row.classList.contains("done")).forEach(r => {
+            r[field].value = el.value;
+            updateSet(pid, week, sid, ex.key, r.i, { kg: val(r.kg), reps: val(r.reps) });
+          });
+        });
       });
       rpe.addEventListener("change", () => updateSet(pid, week, sid, ex.key, i, { rpe: rpe.value ? Number(rpe.value) : "" }));
       check.addEventListener("click", () => {
@@ -114,7 +127,7 @@ export function renderSession(root, ctx, week, sid) {
         }
         updateProgress(); renderFinish();
       });
-      allRows.push({ ex, i, row, kg });
+      allRows.push({ ex, i, row, kg, reps });
       table.append(row);
     });
     card.append(table);

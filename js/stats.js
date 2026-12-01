@@ -166,3 +166,31 @@ export function suggestProgression(last, { deloadNow = false, step = null, per =
   if (last.rpeMax && last.sets.some(s => Number(s.rpe) > last.rpeMax)) return keep(`Same weight: last time felt harder than RPE ${last.rpeMax}`);
   return { kg: Math.round((from + st) * 100) / 100, from, up: true, step: st, reason: "All targets hit last time" };
 }
+
+/**
+ * Reps to pre-fill for each set this time (double progression within a rep range).
+ * Per set: last reps + 1, capped at the top of the range; below the bottom -> the bottom.
+ * When the weight goes up (weightUp) every range set starts again at the bottom.
+ * Only for rep ranges in reps (8-10), not fixed reps, AMRAP sets, seconds or metres.
+ * Holds (no +1) in an easier week or when a logged RPE was above target.
+ * Returns { reps: [n|null per set], up, last } or null.
+ */
+export function suggestReps(last, targetsNow, { deloadNow = false, weightUp = false } = {}) {
+  if (!last || !last.sets.length || !targetsNow?.length) return null;
+  const hold = deloadNow || (last.rpeMax && last.sets.some(s => Number(s.rpe) > last.rpeMax));
+  let up = false, any = false;
+  const reps = targetsNow.map((t, i) => {
+    if (t.unit !== "reps" || t.min === null || t.amrap || t.min === t.max) return null;
+    any = true;
+    if (weightUp) return t.min;
+    const prev = last.sets[i] ?? last.sets[last.sets.length - 1];
+    const r = Number(prev?.reps);
+    if (!(r > 0)) return t.min;
+    if (r < t.min) return t.min;
+    const next = Math.min(hold ? r : r + 1, t.max);
+    if (next > r) up = true;
+    return next;
+  });
+  if (!any) return null;
+  return { reps, up, last: last.sets.map(s => s.reps) };
+}

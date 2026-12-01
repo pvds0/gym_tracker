@@ -45,7 +45,7 @@ test("streak counts weeks with all required sessions; optional Gym D not needed"
 
 import { suggestProgression, defaultStep } from "../js/stats.js";
 import { buildSession } from "../js/program.js";
-const t = txt => txt.split(",").map(x => ({ text: x, min: parseInt(x), max: x.includes("-") ? +x.split("-")[1] : parseInt(x), amrap: x.endsWith("+") }));
+const t = txt => txt.split(",").map(x => ({ text: x, min: parseInt(x), max: x.includes("-") ? +x.split("-")[1] : parseInt(x), amrap: x.endsWith("+"), unit: "reps" }));
 const entry = (sets, targets, extra = {}) => ({ sets, targets: t(targets), per: "", rpeMax: 8, deload: false, step: null, ...extra });
 const S = (kg, reps, rpe) => ({ kg, reps, rpe });
 
@@ -86,4 +86,42 @@ test("progression end-to-end on the example plan: bench week 2 all hit -> week 3
   // Bulgarian split squat uses Step 2 from the CSV
   const B = program.sessions[1];
   assert.equal(buildSession(program, B.id, 2).exercises.find(e => e.exercise === "Bulgarian split squat").step, 2);
+});
+
+import { suggestReps } from "../js/stats.js";
+
+test("reps: +1 per set within the range, capped at the top, bottom if below", () => {
+  const r = suggestReps(entry([S(60, 8), S(60, 9), S(60, 7)], "8-10,8-10,8-10"), t("8-10,8-10,8-10"));
+  assert.deepEqual(r.reps, [9, 10, 8]);
+  assert.equal(r.up, true);
+  assert.deepEqual(suggestReps(entry([S(60, 10), S(60, 10)], "8-10,8-10"), t("8-10,8-10")).reps, [10, 10]);
+});
+
+test("reps: back to the bottom when the weight goes up; holds in easier weeks and above-target RPE", () => {
+  const last = entry([S(60, 10), S(60, 10), S(60, 10)], "8-10,8-10,8-10");
+  const w = suggestProgression(last);
+  assert.equal(w.up, true);
+  assert.deepEqual(suggestReps(last, t("8-10,8-10,8-10"), { weightUp: w.up }).reps, [8, 8, 8]);
+  const mid = entry([S(60, 8), S(60, 8)], "8-10,8-10");
+  assert.equal(suggestReps(mid, t("8-10,8-10"), { deloadNow: true }).up, false);
+  assert.equal(suggestReps(entry([S(60, 8), S(60, 8, 9.5)], "8-10,8-10"), t("8-10,8-10")).up, false);
+});
+
+test("reps: not for fixed reps, AMRAP, seconds; phase change clamps to the new range", () => {
+  assert.equal(suggestReps(entry([S(60, 8)], "8,8+"), t("8,8+")), null);
+  assert.equal(suggestReps(entry([S("", 25)], "20-30"), [{ text: "20-30", min: 20, max: 30, amrap: false, unit: "s" }]), null);
+  assert.deepEqual(suggestReps(entry([S(20, 10), S(20, 10)], "8-12,8-12"), t("6-8,6-8")).reps, [8, 8]);
+  // bodyweight range (dips) still progresses reps
+  assert.deepEqual(suggestReps(entry([S("", 6), S("", 7)], "6-10,6-10"), t("6-10,6-10")).reps, [7, 8]);
+});
+
+test("example plan: Copenhagen superset with the single-leg calf raise; new rest times", () => {
+  const B = program.sessions[1];
+  const ex = w => buildSession(program, B.id, w).exercises;
+  const pair = w => ex(w).filter(e => e.group === "B").map(e => [e.label, e.exercise, e.sets[0].text, e.notes]);
+  assert.deepEqual(pair(2), [["B1", "Single-leg calf raise, straight knee", "10-15", ""], ["B2", "Copenhagen plank", "20-30", "Short lever: knee on the bench"]]);
+  assert.equal(pair(9)[1][2], "30-40");
+  const A = program.sessions[0].id;
+  const rest = (w, n) => buildSession(program, A, w).exercises.find(e => e.exercise === n).rest;
+  assert.deepEqual([rest(2, "Bench press"), rest(9, "Bench press"), rest(2, "Pull-ups")], [120, 150, 90]);
 });

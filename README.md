@@ -84,6 +84,10 @@ After a session where **every set reached its target**, the next time you do tha
 - **Fixed reps** (5): every set needs 5.
 - **AMRAP** (8+): the AMRAP set needs at least its target (8).
 
+**Reps go up too.** In a rep range (8-10), each set is pre-filled with one rep more than last time, up to the top. A set below the bottom goes back to the bottom. You get the same green notice ("↑ +1 rep → 9,9,9"). Once every set is at the top, the weight goes up and the reps start at the bottom again. This applies to ranges in reps only, not to fixed reps, AMRAP sets, seconds or metres.
+
+**Editing a set copies down.** Changing the reps or kg of a set copies the value to the unticked sets below it, so you only tap ✓.
+
 The weight stays the same if a set fell short, if you logged an RPE higher than the plan's, or in an easier week. The card then says why. It's always a suggestion: type another weight whenever you like.
 
 ## Estimated 1RM
