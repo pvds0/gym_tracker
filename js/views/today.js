@@ -1,7 +1,7 @@
 import { h, fmtDate } from "../dom.js";
 import { weekOf, toDayNum } from "../program.js";
 import { activeProgram } from "../store.js";
-import { weekSessions, sessionRow, weekLabel, deloadBanner, emptyProgram, STATUS_LABEL } from "./common.js";
+import { weekSessions, sessionRow, weekLabel, deloadBanner, emptyProgram } from "./common.js";
 
 export function renderToday(root) {
   const program = activeProgram();

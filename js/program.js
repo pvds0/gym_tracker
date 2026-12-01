@@ -1,12 +1,10 @@
 // Program helpers: dates, weeks, phases, building a session for a given week. DOM-free.
-import { exKey } from "./csv.js";
-
 const DAY = 864e5;
 export const toDayNum = d => { // local calendar day -> integer
   if (typeof d === "string") { const [y, m, dd] = d.split("-").map(Number); return Date.UTC(y, m - 1, dd) / DAY; }
   return Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) / DAY;
 };
-export const dayNumToDate = n => { const d = new Date(n * DAY); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
+const dayNumToDate = n => { const d = new Date(n * DAY); return new Date(d.getUTCFullYear(), d.getUTCMonth(), d.getUTCDate()); };
 export const isoDay = d => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 export function mondayOf(date) { const n = toDayNum(date); const dow = dayNumToDate(n).getDay(); return isoDay(dayNumToDate(n - ((dow + 6) % 7))); }
 
@@ -39,7 +37,7 @@ export function buildSession(program, sessionId, week) {
   const exercises = rows.map(r => {
     let sets = r.sets.map(x => ({ ...x }));
     if (deload && sets.length > 1) sets = sets.slice(0, -1); // easier week: drop the last set
-    return { ...r, key: r.key || exKey(r.exercise), sets };
+    return { ...r, sets };
   });
   // superset labels: a run of adjacent rows with the same Group letter = superset (A1, A2 …)
   let i = 0;

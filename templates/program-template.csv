@@ -1,9 +1,12 @@
 # program: My program
 # start: 2026-01-05
-# phase: 1-4 | Base
+# phase: 1-3 | Base
+# phase: 4 | Deload
 # deload: 4
-Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes
-Push day,Mon,,Bench press,,,"5,5,5,5+",80,8,180,,Last set AMRAP
-Push day,Mon,A,Incline dumbbell press,,3,8-12,24,8,90,hand,
-Push day,Mon,A,Lateral raise,,3,12-15,8,9,60,hand,
-Push day,Mon,,Plank,,3,45s,BW,,45,,
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Push day,Mon,,Bench press,,,"5,5,5,5+",80,8,150,,Last set AMRAP,,
+Push day,Mon,A,Incline dumbbell press,,3,8-12,24,8,90,hand,,,
+Push day,Mon,A,Lateral raise,,3,12-15,8,9,60,hand,,,
+Push day,Mon,,Plank,,3,45s,BW,,45,,,,
+Pull day,Thu,,Pull-ups,,4,3-5,BW,8,90,,Slow negatives after each set,,1
+Pull day,Thu,,Barbell row,,3,8-10,60,8,120,,,2.5,

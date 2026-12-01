@@ -1,9 +1,9 @@
-// CSV -> program. No DOM here, so it runs in Node tests too.
+// Program CSV -> program object. No DOM here, so it also runs in the Node tests.
+// Format reference: docs/csv-format.md
 
 export const COLUMNS = ["Session","Day","Group","Exercise","Weeks","Sets","Reps","Kg","RPE","Rest","Per","Notes","Step","Neg"];
 const DAYS = { mon:1, tue:2, wed:3, thu:4, fri:5, sat:6, sun:0 };
 const DAY_NAMES = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
-export { DAY_NAMES };
 
 /** RFC 4180-ish CSV parser. Returns array of {cells, line}. Handles quotes, "" escapes, CRLF, ; or , delimiters. */
 export function parseCSV(text, delimiter) {
@@ -30,7 +30,7 @@ export function parseCSV(text, delimiter) {
 }
 
 const slug = s => s.toLowerCase().normalize("NFKD").replace(/[^\w]+/g, "-").replace(/^-|-$/g, "");
-export const exKey = name => name.trim().toLowerCase().replace(/\s+/g, " ");
+const exKey = name => name.trim().toLowerCase().replace(/\s+/g, " ");
 
 /** "1-7", "4", "1,3,5", "2-4, 8" -> sorted array of ints. "" -> null (every week). */
 export function parseWeeks(s) {
@@ -59,7 +59,7 @@ export function parseRepToken(t) {
 }
 
 /** "60", "55-60", "BW", "", "32.5" */
-export function parseRange(s, what) {
+function parseRange(s, what) {
   s = (s || "").trim().replace(",", ".");
   if (!s) return null;
   if (/^(bw|bodyweight)$/i.test(s)) return { text: "BW", bw: true, min: null, max: null };
@@ -195,7 +195,7 @@ export function parseProgram(text, fileName = "") {
   return { program, errors, warnings };
 }
 
-export function parseRestSeconds(t) {
+function parseRestSeconds(t) {
   t = t.trim().toLowerCase();
   let m;
   if ((m = t.match(/^(\d+)\s*(s|sec)?$/))) return +m[1];

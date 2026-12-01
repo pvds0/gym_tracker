@@ -26,14 +26,14 @@ export function startRest(seconds, label) {
   setTimer({ endsAt: Date.now() + seconds * 1000, total: seconds, label });
   render();
 }
-export function adjust(delta) {
+function adjust(delta) {
   const t = getState().timer; if (!t) return;
   t.endsAt = Math.max(Date.now(), t.endsAt + delta * 1000); t.total = Math.max(1, t.total + delta);
   alerted = false; setTimer(t); render();
 }
-export function stop() { setTimer(null); render(); }
+function stop() { setTimer(null); render(); }
 
-export function render() {
+function render() {
   const el = bar(); if (!el) return;
   const t = getState().timer;
   clearInterval(tick);

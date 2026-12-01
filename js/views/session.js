@@ -37,7 +37,7 @@ export function renderSession(root, ctx, week, sid) {
     phase?.note ? h("div.phase-note", phase.note) : null);
 
   // ---------- exercises ----------
-  const allRows = []; // for progress counting
+  const allRows = []; // every set row: progress, copy-down and "next up"
   const list = h("div.exercises");
   let groupBox = null;
   exs.forEach((ex, ei) => {
@@ -78,12 +78,12 @@ export function renderSession(root, ctx, week, sid) {
     const kgTarget = ex.kg ? (ex.kg.bw ? "Bodyweight" : `${ex.kg.text} kg`) : null;
     const meta = [targetText(ex) + (ex.neg ? ` + ${ex.neg.text} neg` : ""), kgTarget, ex.rpe ? `RPE ${ex.rpe.text}` : null, `Rest ${fmtSecs(ex.rest)}`].filter(Boolean);
 
-    const card = h("article.ex-card", { id: `ex-${ei}` },
+    const card = h("article.ex-card",
       h("div.ex-head",
         ex.label ? h("span.chip", ex.label) : null,
         h("a.ex-name", { href: `#/ex/${encodeURIComponent(ex.key)}` }, ex.exercise),
         ex.per ? h("span.badge", perLabel(ex.per)) : null),
-      h("div.ex-meta", meta.map((m, i) => h("span", m))),
+      h("div.ex-meta", meta.map(m => h("span", m))),
       h("div.ex-last", last ? [h("span.muted", "Last: "), summarizeSets(last.sets, last.unit), h("span.muted", ` · ${fmtDate(last.date, { day: "numeric", month: "short" })}`)] : h("span.muted", "No previous log")),
       sugg?.up ? h("div.ex-up", h("b", `↑ +${fmtKg(sugg.step)} kg`), ` → ${fmtKg(sugg.kg)} kg · all targets hit${resetTo ? ` · reps back to ${resetTo}` : ""}`)
         : repSugg?.up ? h("div.ex-up", h("b", "↑ +1 rep"), ` → ${repSugg.reps.map((r, i) => r ?? ex.sets[i].text).join(",")} · last time ${repSugg.last.join(",")}`)
@@ -133,13 +133,11 @@ export function renderSession(root, ctx, week, sid) {
         row.classList.toggle("done", !wasDone); subRow?.classList.toggle("done", !wasDone); check.setAttribute("aria-pressed", String(!wasDone));
         if (!wasDone) {
           if (navigator.vibrate && getState().settings.vibrate) navigator.vibrate(15);
-          // carry the weight forward into the next unticked set of this exercise if you changed it
-          if (val(kg) !== "") allRows.filter(r => r.ex === ex && r.i > i && !r.row.classList.contains("done")).forEach(r => { r.kg.value = kg.value; });
           const n = nextUp(ex, ei, i);
           if (ex.groupLast) { if (n) startRest(ex.rest, n); }
           else toast(`Next: ${n}`);
         }
-        updateProgress(); renderFinish();
+        updateProgress(); renderFinish(); tickClock();
       });
       allRows.push({ ex, i, row, kg, reps, neg: negInput });
       table.append(...[row, subRow].filter(Boolean));

@@ -1,0 +1,39 @@
+# Changelog
+
+Each version matches `APP_VERSION` in `js/version.js`; Settings shows the version that's running.
+
+## Planned
+- Import programs from `.xlsx` as well as `.csv`
+- Backup reminder on Today when the last backup is more than two weeks old
+- Ask the browser to keep storage permanently
+
+## 6 · 2026-12-01
+Cleanup.
+- Removed unused code; internal helpers are no longer exported.
+- Reorganised the stylesheet; the "Gym time" tile shows "–" in a week without sessions.
+- The session clock appears as soon as you tick the first set.
+- Rewrote the documentation: README, [CSV format](docs/csv-format.md), [design](docs/design.md) and this changelog. The template now shows every column.
+
+## 5 · 2026-12-01
+- **Negatives:** new `Neg` column; sets show as 1a (reps) and 1b (negatives).
+- **Session clock** from the first set to Finish. Durations show on sessions, and Progress shows time in the gym per week. Catch-up ticks don't count.
+- **Reliable updates:** the app checks for a new version when it comes to the foreground and reloads itself. The version is shown in Settings.
+- Hybrid plan: more pull-up and chin-up sets with fewer reps plus negatives; calf hold + hanging leg raise superset (cable crunch on its own); cable triceps pushdown and hammer curl in Gym A.
+
+## 4 · 2026-12-01
+- **Rep progression:** +1 rep per set within a range, with reps resetting when the weight goes up.
+- **Copy-down:** editing a set's kg or reps fills in the unticked sets below.
+- Hybrid plan: Copenhagen plank superset in Gym B; shorter rests (2:30 → 2:00, 2:00 → 1:30, 3:00 → 2:30).
+
+## 3 · 2026-11-30
+- Home-screen icon fix: constant page title, PNG icons, sized apple-touch-icon.
+
+## 2 · 2026-11-30
+- **Weight progression:** hit every target (AMRAP included) and the weight goes up one step next time. New `Step` column.
+
+## 1 · 2026-11-18
+First release.
+- CSV programs with phases, easier weeks, supersets, AMRAP sets, timed and distance sets, optional sessions.
+- Today, Session, Program, Exercise, Progress and Settings screens.
+- Set logging with pre-fill, rest timer, wake lock, e1RM, PRs, weekly volume, streak.
+- Offline PWA; backup and restore.

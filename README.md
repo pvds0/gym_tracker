@@ -1,103 +1,106 @@
 # Gymboard
 
-Your training program, ready for the gym. Upload a program CSV and you get:
+A mobile-first gym schedule. Upload a training program as a CSV and Gymboard turns it into today's session, with every set ready to tick off. It moves the weights and reps up for you, times your rests, and tracks your progress.
 
-- **Today**: this week's session for today, one tap to start.
-- **Session**: all exercises stacked top to bottom, with supersets grouped. Every set is pre-filled with the target or last time's weight; tap ✓ when you've done it.
-- **Rest timer**: starts on ✓ (after the last exercise of a superset), with ±15 s, beep and vibrate.
-- **Auto progression**: hit every target (AMRAP included) and next time the weight is pre-filled one step higher.
-- **Session timer**: runs from your first ticked set to Finish. Each session shows its time, and Progress shows hours in the gym per week.
-- **Negatives**: sets like pull-ups can have a 1b row for slow negatives (`Neg` column).
-- **Last time**: shown next to each exercise; tap a name for its full history and e1RM chart.
-- **Progress**: estimated 1RM per lift, PRs, weekly volume and a week streak (optional sessions don't count against it).
-- **Easier weeks**: every exercise drops its last set automatically.
-- Works offline, installs to your home screen, and keeps the screen awake during a session. Your data stays in your browser.
+It's built for a phone in the gym: one hand, big buttons, the exercises stacked top to bottom. It works offline and installs on your home screen. There are no accounts and no server; your data stays on your device.
 
-No accounts, no server, no build step: just static files.
+<p align="center">
+  <img src="docs/screenshots/today.png" width="250" alt="Today: this week's sessions with today's session ready to start">
+  <img src="docs/screenshots/session.png" width="250" alt="Session: set rows with weights pre-filled and the rest timer running">
+  <img src="docs/screenshots/progress.png" width="250" alt="Progress: streak, gym time and estimated 1RM per lift">
+</p>
 
-## Run it on your laptop
+## Features
+
+**In the gym**
+- **Today:** opens on the session planned for today, or the first one you haven't done yet this week.
+- **One screen per session:** exercises in order, supersets grouped (A1, A2), notes one tap away. The screen stays awake.
+- **One tap per set:** every set is pre-filled with the weight and reps to do. If you hit them, tap ✓. If you change a number, the sets below follow.
+- **Rest timer:** starts when you tick a set (after the last exercise of a superset), with −15 / +15 / Skip, a beep and a vibration.
+- **Negatives:** sets like pull-ups can have a second row (1a reps, 1b negatives).
+- **Session clock:** runs from your first set to Finish.
+
+**Progression, automatically**
+- **Weight:** when every set hits its target (an AMRAP set needs at least its target), next time the weight goes up one step.
+- **Reps:** in a rep range (8-10), each set gets one rep more than last time, until the top. Then the weight goes up and the reps reset.
+- **When it holds:** the weight stays the same after a missed target, a logged RPE above the plan, or in an easier week. The card says why.
+- **Easier weeks:** every exercise drops its last set.
+
+**Progress**
+- Estimated 1RM trend per lift, personal records, completed sets per week.
+- Time in the gym per week and a week streak (optional sessions don't count against it).
+- Full history per exercise.
+
+## Getting started
+
+### Use it on your phone
+1. Host the folder as a static site (see [Hosting](#hosting)) and open the URL.
+2. Add it to your home screen:
+   - **iPhone:** in **Safari**, tap Share → *Add to Home Screen*. Firefox and other browsers on iPhone don't pick up the app icon.
+   - **Android:** in Chrome, open the menu → *Install app*.
+3. Tap **Try the example plan**, or go to Settings → **Upload CSV** for your own program.
+
+### Run it locally
 ```bash
-cd gymboard
-python3 -m http.server 8080
+npm start          # serves the folder on http://localhost:8080
 ```
-Then open <http://localhost:8080>. Opening `index.html` directly from disk won't work, because browsers block modules on `file://`.
+Opening `index.html` directly from disk doesn't work, because browsers block modules on `file://`.
 
-## Put it on your phone (free hosting)
-Offline mode and "Add to Home Screen" need https. Pick one host:
+### Hosting
+It's a static site with no build step:
+- **GitHub Pages:** Settings → Pages → *Deploy from a branch* → `main` / `/ (root)`.
+- **Netlify Drop:** drag the folder onto <https://app.netlify.com/drop>.
 
-**Netlify Drop (no account setup or git needed)**
-1. Go to <https://app.netlify.com/drop>.
-2. Drag the whole `gymboard` folder onto the page.
-3. Open the URL it gives you on your phone.
+Offline mode and installing to the home screen need https, which both hosts provide.
 
-**GitHub Pages**
-1. Create a repository and push this folder to it.
-2. In the repository, go to Settings → Pages → Deploy from branch → `main` / root.
-3. Open `https://<your-user>.github.io/<repo>/` on your phone.
+## Writing a program
 
-Then, on your phone:
-- **iPhone:** Safari → Share → *Add to Home Screen*.
-- **Android:** Chrome → menu → *Install app*.
+A program is one CSV file: a few optional settings lines, then one row per exercise per range of weeks.
 
-> Data lives in the browser on each device. Use **Settings → Download backup** now and then, and **Restore backup** to move your logs to another device.
-
-## Updating your program
-Edit the CSV and upload it again (Settings → Upload CSV). If the `# program:` name matches, the program is updated in place and your logs are kept.
-
-When you change app files, bump **both** `VERSION` in `sw.js` and `APP_VERSION` in `js/version.js`. The app checks for a new version whenever it comes to the foreground and reloads itself once it's installed. Settings shows the version you're on.
-
-## CSV format
-UTF-8, comma- or semicolon-separated (Excel exports both). Start from `templates/program-template.csv`; `examples/hybrid-plan.csv` is a full 12-week example.
-
-### Settings lines (optional, before the header)
-```
-# program: Hybrid plan
-# start: 2026-11-16          ← Monday of week 1
-# phase: 1 | Re-entry | Start light, find your working weights
-# phase: 2-7 | Build
-# phase: 8-12 | Strength
-# deload: 7, 12              ← easier weeks: one set less on every exercise
+```csv
+# program: My program
+# start: 2026-01-05
+# phase: 1-3 | Base
+# deload: 4
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Push day,Mon,,Bench press,,,"5,5,5,5+",80,8,150,,Last set AMRAP,,
+Push day,Mon,A,Incline dumbbell press,,3,8-12,24,8,90,hand,,,
+Push day,Mon,A,Lateral raise,,3,12-15,8,9,60,hand,,,
+Pull day,Thu,,Pull-ups,,4,3-5,BW,8,90,,,,1
 ```
 
-### Columns (one row = one exercise in one session, for a range of weeks)
-| Column | Required | Examples | Meaning |
-|---|---|---|---|
-| Session | ✓ | `Gym A: Upper body` | Rows with the same name form one session. End the name with `(optional)` for an optional session. |
-| Day | | `Mon` | Planned weekday |
-| Group | | `A` | Adjacent rows with the same letter = superset (A1, A2) |
-| Exercise | ✓ | `Bench press` | Same name = same history across sessions |
-| Weeks | | `2-7`, `8-12`, `4`, `1,3,5` | Weeks this row applies to. If blank, every week (a repeating program). |
-| Sets | ✓¹ | `3` | Number of sets |
-| Reps | | `8`, `8-12`, `8,8,8,8+`, `30-40s`, `30m` | `+` = AMRAP, `s` = seconds, `m` = metres. A comma list = reps per set. Blank = work to the RPE. |
-| Kg | | `60`, `55-60`, `BW` | Target weight. If blank, the app uses your last logged weight. |
-| RPE | | `8`, `8-9` | Target effort |
-| Rest | | `90`, `1:30` | Rest in seconds. Default: 120, or 60 in a superset. |
-| Per | | `hand`, `side`, `leg`, `arm` | Weight per hand / reps per side |
-| Notes | | `3 s up, 3 s down` | Tempo, cues, swaps |
-| Neg | | `2`, `1-2` | Slow negatives right after each set (e.g. pull-ups). The set shows as 1a (reps) and 1b (negatives). |
-| Step | | `2`, `1.25`, `0` | Weight added when you hit every target. If blank: +2.5 kg, or for dumbbells (Per hand/arm) +1 kg under 10 kg and +2 kg above. `0` = never increase. |
+- **[CSV format reference](docs/csv-format.md):** every column and setting, with examples.
+- **[`templates/program-template.csv`](templates/program-template.csv):** a blank starting point.
+- **[`examples/hybrid-plan.csv`](examples/hybrid-plan.csv):** a full 12-week program (Re-entry → Build → Strength).
 
-¹ Not needed when Reps is a comma list.
+To change a program, edit the CSV and upload it again. A file with the same `# program:` name updates the loaded program and keeps your logs.
 
-When an exercise changes between phases, give it one row per phase (for example Bench press `2-7` with `3 × 8 + AMRAP`, and `8-12` with `5,5,5,5+`).
+## Your data
 
-## Automatic weight increase
-After a session where **every set reached its target**, the next time you do that exercise its weight is pre-filled with one step more, marked "↑ +2.5 kg".
-- **Rep range** (8-12): every set needs the top of the range (12).
-- **Fixed reps** (5): every set needs 5.
-- **AMRAP** (8+): the AMRAP set needs at least its target (8).
-
-**Reps go up too.** In a rep range (8-10), each set is pre-filled with one rep more than last time, up to the top. A set below the bottom goes back to the bottom. You get the same green notice ("↑ +1 rep → 9,9,9"). Once every set is at the top, the weight goes up and the reps start at the bottom again. This applies to ranges in reps only, not to fixed reps, AMRAP sets, seconds or metres.
-
-**Editing a set copies down.** Changing the reps or kg of a set copies the value to the unticked sets below it, so you only tap ✓.
-
-The weight stays the same if a set fell short, if you logged an RPE higher than the plan's, or in an easier week. The card then says why. It's always a suggestion: type another weight whenever you like.
-
-## Estimated 1RM
-`e1RM = kg × (1 + (reps + RIR) / 30)`, where `RIR = 10 − RPE`. It uses the RPE you logged, else the target RPE. Only sets of 1–12 reps with a weight count.
+- Everything is stored in the browser on your device (localStorage). Nothing is sent anywhere.
+- An app added to the home screen keeps its data until you remove the icon or clear Safari's website data.
+- **Settings → Download backup** saves a JSON file. **Restore backup** loads it on another device or after a reset. Download one every few weeks.
 
 ## Development
+
+No dependencies and no build step: plain HTML, CSS and JavaScript modules.
+
 ```bash
-npm test
+npm test           # parser, progression and stats tests (Node ≥ 20)
 ```
-This runs the parser and stats tests (Node 20+, no dependencies). The code is plain ES modules: `js/csv.js` (format), `js/program.js` (weeks/sessions), `js/stats.js` (history/e1RM), `js/views/*` (screens).
+
+```
+index.html, css/app.css      page shell and styles
+js/app.js                    router, wake lock, update handling
+js/csv.js                    CSV → program (format + validation)
+js/program.js                weeks, dates, phases, sessions for a given week
+js/stats.js                  history, progression, e1RM, volume, durations
+js/store.js                  state in localStorage, backup/restore
+js/timer.js, js/charts.js    rest timer, SVG charts
+js/views/                    one module per screen
+sw.js, manifest.webmanifest  offline support and install metadata
+```
+
+**Releasing a change.** Bump `APP_VERSION` in `js/version.js` and `VERSION` in `sw.js` together. Installed apps check for a new version whenever they come to the foreground and reload once it's ready. Settings shows the version that's running. Record each version in [CHANGELOG.md](CHANGELOG.md).
+
+**Further reading.** [docs/design.md](docs/design.md) covers how the app works and why: the screens, the progression rules, session timing and the data model.

@@ -24,7 +24,7 @@ export function sessionStatus(log, built) {
 }
 
 /** When a logged session happened: finish time, else last ticked set, else planned date. */
-export function logDate(log) {
+function logDate(log) {
   if (log.finishedAt) return log.finishedAt.slice(0, 10);
   const ts = Object.values(log.sets || {}).flat().filter(x => x && x.done && x.at).map(x => x.at).sort();
   return ts.length ? ts[ts.length - 1].slice(0, 10) : null;
@@ -72,7 +72,7 @@ export function summarizeSets(sets, unit = "reps") {
 export const fmtKg = k => (Math.round(Number(k) * 10) / 10).toString();
 
 /** All exercise keys that appear in logs, with name. */
-export function loggedExercises(state) {
+function loggedExercises(state) {
   const keys = new Set();
   for (const log of Object.values(state.logs)) for (const [k, arr] of Object.entries(log.sets || {})) if (arr.some(x => x && x.done)) keys.add(k);
   return [...keys];
@@ -86,8 +86,8 @@ export function liftSummaries(state) {
     const pts = h.filter(x => x.best).slice().reverse();
     const heaviest = h.reduce((b, x) => (x.top > (b?.top || 0) ? x : b), null);
     const bestE = h.reduce((b, x) => (x.best && x.best > (b?.best || 0) ? x : b), null);
-    out.push({ key, name: h[0]?.name || key, sessions: h.length, points: pts.map(x => ({ date: x.date, week: x.week, value: x.best })),
-      current: pts.length ? pts[pts.length - 1].best : null, heaviest, bestE, last: h[0] });
+    out.push({ key, name: h[0]?.name || key, points: pts.map(x => ({ date: x.date, week: x.week, value: x.best })),
+      current: pts.length ? pts[pts.length - 1].best : null, heaviest, bestE });
   }
   return out.sort((a, b) => (b.points.length - a.points.length) || (b.current || 0) - (a.current || 0));
 }

@@ -20,7 +20,7 @@ export function renderProgress(root) {
     tile("Streak", String(streak(state, program)), "wk", icon("flame", 16)),
     tile("This week", thisWeek ? `${thisWeek.done}/${thisWeek.required}` : "–", thisWeek?.optionalDone ? `+${thisWeek.optionalDone}` : ""),
     tile("Sessions", String(totalDone), ""),
-    tile("Gym time", thisWeek ? fmtHours(thisWeek.minutes) : "–", "this week", icon("timer", 16))));
+    tile("Gym time", fmtHours(thisWeek?.minutes), thisWeek?.minutes ? "this week" : "", icon("timer", 16))));
   if (!totalDone && !lifts.length) {
     root.append(h("p.muted.pad", "Your numbers show up here once you've logged a few sets.")); return;
   }
@@ -63,4 +63,4 @@ export function renderProgress(root) {
   }
 }
 const tile = (label, value, unit, ic) => h("div.tile", h("div.tile-label", ic || null, label), h("div.tile-value", value, unit ? h("small", " " + unit) : null));
-const fmtHours = m => (m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`);
+const fmtHours = m => (!m ? "–" : m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`);

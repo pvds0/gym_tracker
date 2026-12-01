@@ -1,4 +1,4 @@
-import { h, icon } from "./dom.js";
+import { icon } from "./dom.js";
 import { renderToday } from "./views/today.js";
 import { renderSession } from "./views/session.js";
 import { renderProgram } from "./views/program.js";
