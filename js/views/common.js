@@ -1,7 +1,7 @@
 import { h, icon, fmtDate } from "../dom.js";
 import { buildSession, sessionDate, weekStartDate, phaseOf, isDeload, toDayNum } from "../program.js";
 import { getLog } from "../store.js";
-import { sessionStatus } from "../stats.js";
+import { sessionStatus, sessionDuration, fmtDuration } from "../stats.js";
 
 export const STATUS_LABEL = { done: "Done", partial: "In progress", todo: "To do" };
 
@@ -11,8 +11,10 @@ export function weekSessions(program, week) {
     .map((s, i) => {
       const built = buildSession(program, s.id, week);
       const date = sessionDate(program, week, s);
-      const status = sessionStatus(getLog(program.id, week, s.id), built);
-      return { s, i, built, date, status };
+      const log = getLog(program.id, week, s.id);
+      const status = sessionStatus(log, built);
+      const dur = log && status === "done" ? sessionDuration(log) : null;
+      return { s, i, built, date, status, minutes: dur ? dur.minutes : null };
     })
     .filter(x => x.built.exercises.length)
     .sort((a, b) => (a.date ? toDayNum(a.date) : 1e9) - (b.date ? toDayNum(b.date) : 1e9) || a.i - b.i);
@@ -23,7 +25,7 @@ export function sessionRow(program, week, x, { showDate = true } = {}) {
     h("div.row-day", x.date ? fmtDate(x.date, { weekday: "short" }) : "—"),
     h("div.row-main",
       h("div.row-title", x.s.name, x.s.optional ? h("span.badge", "Optional") : null),
-      h("div.row-sub", `${x.built.exercises.length} exercises${showDate && x.date ? " · " + fmtDate(x.date, { day: "numeric", month: "short" }) : ""}`)),
+      h("div.row-sub", `${x.built.exercises.length} exercises${showDate && x.date ? " · " + fmtDate(x.date, { day: "numeric", month: "short" }) : ""}${x.minutes ? " · " + fmtDuration(x.minutes) : ""}`)),
     h(`span.pill.${x.status}`, STATUS_LABEL[x.status]),
     icon("chevron", 18));
 }

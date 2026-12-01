@@ -269,3 +269,17 @@ body.has-timer .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-botto
   .set-row { grid-template-columns: 56px minmax(0, 150px) minmax(0, 150px) 76px 56px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* negatives sub-row (set 1a reps, 1b negatives) */
+.set-row.has-sub { border-bottom-left-radius: 0; border-bottom-right-radius: 0; }
+.set-row.set-sub { padding-top: 0; border-top-left-radius: 0; border-top-right-radius: 0; }
+.set-sub .set-n { font-size: 14px; color: var(--muted); }
+.sub-label { font-size: 13px; font-weight: 700; color: var(--muted); text-align: center; }
+.set-sub input.num { height: 42px; font-size: 18px; }
+
+/* session clock + 4 tiles */
+.clock { display: inline-flex; align-items: center; gap: 3px; margin-left: 4px; color: var(--muted); }
+.clock.running { color: var(--accent-text); }
+.tiles { grid-template-columns: repeat(2, 1fr); }
+@media (min-width: 640px) { .tiles { grid-template-columns: repeat(4, 1fr); } }
+.tiles.three { grid-template-columns: repeat(3, 1fr); }

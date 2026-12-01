@@ -125,3 +125,43 @@ test("example plan: Copenhagen superset with the single-leg calf raise; new rest
   const rest = (w, n) => buildSession(program, A, w).exercises.find(e => e.exercise === n).rest;
   assert.deepEqual([rest(2, "Bench press"), rest(9, "Bench press"), rest(2, "Pull-ups")], [120, 150, 90]);
 });
+
+import { sessionDuration, fmtDuration } from "../js/stats.js";
+
+test("negatives: parsed from the Neg column and shown as +Nn in summaries", () => {
+  const A = program.sessions[0].id;
+  const pu = buildSession(program, A, 4).exercises.find(e => e.exercise === "Pull-ups");
+  assert.deepEqual([pu.sets.length, pu.sets[0].text, pu.neg.min], [6, "2-3", 2]);
+  assert.equal(buildSession(program, A, 9).exercises.find(e => e.exercise === "Pull-ups").neg.min, 1);
+  assert.equal(summarizeSets([{ kg: "", reps: 3, neg: 2 }, { kg: "", reps: 2, neg: 2 }]), "3+2n,2+2n");
+});
+
+test("session duration: first set -> Finish; ignores a Finish tapped days later", () => {
+  const at = m => new Date(Date.UTC(2026, 11, 1, 15, m)).toISOString();
+  const log = { sets: { a: [{ done: true, at: at(0) }, { done: true, at: at(25) }, { done: true, at: at(50) }] }, finishedAt: at(55) };
+  assert.equal(sessionDuration(log).minutes, 55);
+  const late = { ...log, finishedAt: "2026-12-03T09:00:00Z" };
+  assert.equal(sessionDuration(late).minutes, 50);
+  const live = { sets: { a: [{ done: true, at: at(0) }] } };
+  const d = sessionDuration(live, Date.parse(at(20)));
+  assert.deepEqual([d.minutes, d.running], [20, true]);
+  assert.equal(sessionDuration({ sets: {} }), null);
+  assert.deepEqual([fmtDuration(55), fmtDuration(95)], ["55 min", "1 h 35 min"]);
+});
+
+test("plan: Gym C calf hold + hanging leg raise superset, cable crunch alone; renamed Gym A exercises", () => {
+  const C = program.sessions.find(s => s.name.startsWith("Gym C")).id;
+  const ex = buildSession(program, C, 4).exercises;
+  const by = n => ex.find(e => e.exercise.startsWith(n));
+  assert.deepEqual([by("Bent-knee").label, by("Hanging").label, by("Cable crunch").label], ["B1", "B2", ""]);
+  const A = buildSession(program, program.sessions[0].id, 4).exercises.map(e => e.exercise);
+  assert.ok(A.includes("Hammer curl") && A.includes("Cable triceps pushdown, straight bar"));
+  assert.ok(!A.includes("Dumbbell curl") && !A.includes("Overhead triceps extension, cable rope"));
+});
+
+test("session duration: catch-up ticks the next day don't count as gym time", () => {
+  const t = (d, h, m) => new Date(Date.UTC(2026, 10, d, h, m)).toISOString();
+  const log = { sets: { a: [{ done: true, at: t(26, 15, 55) }, { done: true, at: t(26, 16, 50) }, { done: true, at: t(26, 16, 30) }],
+    b: [{ done: true, at: t(27, 9, 29) }] }, finishedAt: t(27, 9, 29) };
+  assert.equal(Math.round(sessionDuration(log).minutes), 55);
+});

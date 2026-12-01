@@ -1,6 +1,6 @@
 // CSV -> program. No DOM here, so it runs in Node tests too.
 
-export const COLUMNS = ["Session","Day","Group","Exercise","Weeks","Sets","Reps","Kg","RPE","Rest","Per","Notes","Step"];
+export const COLUMNS = ["Session","Day","Group","Exercise","Weeks","Sets","Reps","Kg","RPE","Rest","Per","Notes","Step","Neg"];
 const DAYS = { mon:1, tue:2, wed:3, thu:4, fri:5, sat:6, sun:0 };
 const DAY_NAMES = ["Sun","Mon","Tue","Wed","Thu","Fri","Sat"];
 export { DAY_NAMES };
@@ -165,6 +165,9 @@ export function parseProgram(text, fileName = "") {
       if (!(st >= 0) || st > 50) { err("Step", `Step "${get("Step")}" must be a weight increase in kg, e.g. 2.5 (or 0 for never).`); continue; }
       row.step = st;
     } else row.step = null;
+    // Neg: slow negatives done right after each set (e.g. pull-ups), "2" or "1-2"
+    try { row.neg = parseRange(get("Neg"), "Neg"); if (row.neg?.bw) throw new Error(`Neg "${get("Neg")}" must be a number of negatives, e.g. 2.`); }
+    catch (e) { err("Neg", e.message); continue; }
     const restTxt = get("Rest");
     if (restTxt) {
       const r = parseRestSeconds(restTxt);

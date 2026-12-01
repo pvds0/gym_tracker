@@ -46,7 +46,7 @@ export function exerciseHistory(state, key) {
     const ex = built?.exercises.find(e => e.key === key);
     const tRpe = mid(ex?.rpe);
     const unit = ex?.sets[0]?.unit || "reps";
-    const sets = done.map(x => ({ kg: x.kg, reps: x.reps, rpe: x.rpe }));
+    const sets = done.map(x => ({ kg: x.kg, reps: x.reps, rpe: x.rpe, ...(x.neg !== undefined && x.neg !== "" ? { neg: x.neg } : {}) }));
     const bests = unit === "reps" ? sets.map(x => e1rm(x.kg, x.reps, x.rpe || tRpe)).filter(Boolean) : [];
     out.push({ programId, week: +week, sessionId, sessionName: built?.session.name || sessionId,
       targets: ex?.sets || [], rpeMax: ex?.rpe?.max ?? null, deload: !!built?.deload, step: ex?.step ?? null,
@@ -63,10 +63,11 @@ export function summarizeSets(sets, unit = "reps") {
   if (!sets.length) return "";
   const u = unit === "s" ? " s" : unit === "m" ? " m" : "";
   const kgs = sets.map(s => (s.kg === "" || s.kg == null ? null : Number(s.kg)));
-  const reps = sets.map(s => (s.reps === "" || s.reps == null ? "–" : s.reps)).join(",") + u;
+  const neg = s => (Number(s.neg) > 0 ? `+${s.neg}n` : "");
+  const reps = sets.map(s => (s.reps === "" || s.reps == null ? "–" : s.reps) + neg(s)).join(",") + u;
   if (kgs.every(k => k === null || k === 0)) return reps;
   if (kgs.every(k => k === kgs[0])) return `${reps} @ ${fmtKg(kgs[0])} kg`;
-  return sets.map(s => `${s.reps}${u}@${s.kg === "" || s.kg == null ? "BW" : fmtKg(s.kg)}`).join(" · ");
+  return sets.map(s => `${s.reps}${neg(s)}${u}@${s.kg === "" || s.kg == null ? "BW" : fmtKg(s.kg)}`).join(" · ");
 }
 export const fmtKg = k => (Math.round(Number(k) * 10) / 10).toString();
 
@@ -95,7 +96,7 @@ export function liftSummaries(state) {
 export function weeklyStats(state, program) {
   const weeks = weekList(program);
   return weeks.map(week => {
-    let sets = 0, tonnage = 0, done = 0, required = 0, optionalDone = 0;
+    let sets = 0, tonnage = 0, done = 0, required = 0, optionalDone = 0, minutes = 0;
     for (const s of program.sessions) {
       const built = buildSession(program, s.id, week);
       if (!built.exercises.length) continue;
@@ -103,6 +104,8 @@ export function weeklyStats(state, program) {
       const st = sessionStatus(log, built);
       if (!s.optional) required++;
       if (st === "done") { if (s.optional) optionalDone++; else done++; }
+      const dur = log && st === "done" ? sessionDuration(log) : null;
+      if (dur) minutes += dur.minutes;
       for (const ex of built.exercises) {
         const arr = log?.sets?.[ex.key] || [];
         for (const x of arr) {
@@ -112,7 +115,7 @@ export function weeklyStats(state, program) {
         }
       }
     }
-    return { week, sets, tonnage: Math.round(tonnage), done, required, optionalDone, complete: required > 0 && done >= required };
+    return { week, sets, tonnage: Math.round(tonnage), done, required, optionalDone, minutes: Math.round(minutes), complete: required > 0 && done >= required };
   });
 }
 
@@ -193,4 +196,36 @@ export function suggestReps(last, targetsNow, { deloadNow = false, weightUp = fa
   });
   if (!any) return null;
   return { reps, up, last: last.sets.map(s => s.reps) };
+}
+
+/**
+ * Time spent on a session: first ticked set -> Finish.
+ * If Finish was tapped much later (more than 15 min after the last set, e.g. the next day),
+ * the last ticked set counts as the end instead.
+ * Returns { start, end, minutes, running } or null when no set is ticked yet.
+ */
+export function sessionDuration(log, now = Date.now()) {
+  const ts = Object.values(log?.sets || {}).flat().filter(x => x && x.done && x.at).map(x => Date.parse(x.at)).sort((a, b) => a - b);
+  if (!ts.length) return null;
+  // Sets ticked later as catch-up (a gap of more than 45 min) aren't gym time:
+  // split at big gaps and use the block with the most sets.
+  const blocks = [[ts[0]]];
+  for (let i = 1; i < ts.length; i++) {
+    if (ts[i] - ts[i - 1] > 45 * 60e3) blocks.push([]);
+    blocks[blocks.length - 1].push(ts[i]);
+  }
+  const main = blocks.reduce((b, x) => (x.length > b.length || (x.length === b.length && x[x.length - 1] - x[0] > b[b.length - 1] - b[0]) ? x : b));
+  const isLast = main === blocks[blocks.length - 1];
+  const start = main[0], lastSet = main[main.length - 1];
+  let end, running = false;
+  if (log.finishedAt) {
+    const fin = Date.parse(log.finishedAt);
+    end = fin >= lastSet && fin - lastSet <= 15 * 60e3 ? fin : lastSet;
+  } else if (isLast && now - lastSet <= 3 * 3600e3) { end = now; running = true; } // still in the gym
+  else end = lastSet; // left open: count up to the last set
+  return { start, end, minutes: Math.max(0, (end - start) / 60e3), running };
+}
+export function fmtDuration(min) {
+  const m = Math.round(min);
+  return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`;
 }

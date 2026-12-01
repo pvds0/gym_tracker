@@ -15,7 +15,7 @@ export function renderExercise(root, ctx, key) {
   const pts = hist.filter(x => x.best).reverse();
   const best = pts.reduce((m, x) => Math.max(m, x.best), 0);
   const heavy = hist.reduce((m, x) => Math.max(m, x.top), 0);
-  root.append(h("div.tiles",
+  root.append(h("div.tiles.three",
     tile("Est. 1RM", best ? `${fmtKg(best)}` : "–", best ? "kg" : ""),
     tile("Heaviest", heavy ? fmtKg(heavy) : "–", heavy ? "kg" : ""),
     tile("Sessions", String(hist.length), "")));

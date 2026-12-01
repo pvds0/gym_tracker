@@ -39,5 +39,8 @@ export const icon = (name, size = 22) => {
 };
 export const fmtDate = (d, opts = { weekday: "short", day: "numeric", month: "short" }) =>
   (typeof d === "string" ? new Date(d.length === 10 ? d + "T12:00:00" : d) : d).toLocaleDateString("en-GB", opts);
-export const fmtSecs = s => `${Math.floor(s / 60)}:${String(Math.max(0, Math.floor(s % 60))).padStart(2, "0")}`;
+export const fmtSecs = s => {
+  const pad = n => String(Math.max(0, Math.floor(n))).padStart(2, "0");
+  return s >= 3600 ? `${Math.floor(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}` : `${Math.floor(s / 60)}:${pad(s % 60)}`;
+};
 export function toast(msg) { window.dispatchEvent(new CustomEvent("gb:toast", { detail: msg })); }

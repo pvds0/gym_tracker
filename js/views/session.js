@@ -1,7 +1,7 @@
 import { h, icon, fmtDate, fmtSecs, toast } from "../dom.js";
 import { buildSession, sessionDate, targetText, phaseOf } from "../program.js";
 import { activeProgram, getState, getLog, updateSet, finishSession, resetSession } from "../store.js";
-import { exerciseHistory, summarizeSets, logKey, fmtKg, suggestProgression, suggestReps } from "../stats.js";
+import { exerciseHistory, summarizeSets, logKey, fmtKg, suggestProgression, suggestReps, sessionDuration, fmtDuration } from "../stats.js";
 import { startRest, primeAudio } from "../timer.js";
 import { deloadBanner } from "./common.js";
 
@@ -25,13 +25,14 @@ export function renderSession(root, ctx, week, sid) {
   // ---------- header ----------
   const progressFill = h("div.progress-fill");
   const progressText = h("span");
+  const clock = h("span.clock", { title: "Time since your first set" });
   root.append(
     h("header.session-head",
       h("a.icon-btn", { href: "#/today", "aria-label": "Back" }, icon("back")),
       h("div.session-title",
         h("h1", built.session.name),
         h("div.sub", [`Week ${week}`, phase?.name, date ? fmtDate(date) : null].filter(Boolean).join(" · ")))),
-    h("div.progress", h("div.progress-bar", progressFill), progressText),
+    h("div.progress", h("div.progress-bar", progressFill), progressText, clock),
     built.deload ? deloadBanner() : null,
     phase?.note ? h("div.phase-note", phase.note) : null);
 
@@ -58,6 +59,14 @@ export function renderSession(root, ctx, week, sid) {
   updateProgress();
 
   ctx.wakeLock();
+  const tickClock = () => {
+    const d = sessionDuration(log());
+    clock.replaceChildren(...(d ? [icon("timer", 14), " " + (d.running ? fmtSecs(Math.floor(d.minutes * 60)) : fmtDuration(d.minutes))] : []));
+    clock.classList.toggle("running", !!d?.running);
+  };
+  tickClock();
+  const clockTimer = setInterval(tickClock, 1000);
+  ctx.onLeave(() => clearInterval(clockTimer));
 
   function exerciseCard(ex, ei) {
     const hist = exerciseHistory(getState(), ex.key).filter(x => logKey(x.programId, x.week, x.sessionId) !== key);
@@ -67,7 +76,7 @@ export function renderSession(root, ctx, week, sid) {
     const resetTo = repSugg && sugg?.up ? repSugg.reps.find(r => r !== null) : null;
     const unit = ex.sets[0]?.unit || "reps";
     const kgTarget = ex.kg ? (ex.kg.bw ? "Bodyweight" : `${ex.kg.text} kg`) : null;
-    const meta = [targetText(ex), kgTarget, ex.rpe ? `RPE ${ex.rpe.text}` : null, `Rest ${fmtSecs(ex.rest)}`].filter(Boolean);
+    const meta = [targetText(ex) + (ex.neg ? ` + ${ex.neg.text} neg` : ""), kgTarget, ex.rpe ? `RPE ${ex.rpe.text}` : null, `Rest ${fmtSecs(ex.rest)}`].filter(Boolean);
 
     const card = h("article.ex-card", { id: `ex-${ei}` },
       h("div.ex-head",
@@ -91,22 +100,27 @@ export function renderSession(root, ctx, week, sid) {
       const reps = h("input.num", { type: "text", inputMode: "numeric", value: repsVal ?? "", placeholder: target.text || "–", "aria-label": `Set ${i + 1} ${unitLabel(unit)}` });
       const rpe = h("select.rpe", { "aria-label": `Set ${i + 1} RPE` }, RPES.map(v => h("option", { value: v, selected: String(saved?.rpe ?? "") === v }, v || "–")));
       const check = h("button.check", { type: "button", "aria-label": `Set ${i + 1} done`, "aria-pressed": String(!!saved?.done) }, icon("check", 22));
-      const row = h("div.set-row" + (saved?.done ? ".done" : ""),
-        h("span.set-n", target.amrap ? `${i + 1}+` : String(i + 1), target.amrap ? h("small", "AMRAP") : target.text && ex.sets.some(s => s.min !== target.min || s.max !== target.max) ? h("small", target.text) : null),
+      // negatives (e.g. pull-ups): set 1a = reps, set 1b = slow negatives, ticked together
+      const negVal = saved?.neg ?? (lastSet?.neg !== undefined && lastSet?.neg !== "" ? lastSet?.neg : ex.neg?.min);
+      const negInput = ex.neg ? h("input.num", { type: "text", inputMode: "numeric", value: negVal ?? "", placeholder: ex.neg.text, "aria-label": `Set ${i + 1} negatives` }) : null;
+      const subRow = negInput ? h("div.set-row.set-sub" + (saved?.done ? ".done" : ""), h("span.set-n", `${i + 1}b`), h("span.sub-label", "Negatives"), negInput, h("span"), h("span")) : null;
+      const row = h("div.set-row" + (saved?.done ? ".done" : "") + (negInput ? ".has-sub" : ""),
+        h("span.set-n", (target.amrap ? `${i + 1}+` : String(i + 1)) + (negInput ? "a" : ""), target.amrap ? h("small", "AMRAP") : target.text && ex.sets.some(s => s.min !== target.min || s.max !== target.max) ? h("small", target.text) : null),
         kg, reps, rpe, check);
       const val = el => { const v = el.value.trim().replace(",", "."); return v === "" ? "" : Number(v); };
       const sanitize = el => { if (el.value && isNaN(Number(el.value.replace(",", ".")))) { el.value = ""; } };
-      [kg, reps].forEach(el => {
+      const data = r => ({ kg: val(r.kg), reps: val(r.reps), ...(r.neg ? { neg: val(r.neg) } : {}) });
+      [kg, reps, negInput].filter(Boolean).forEach(el => {
         el.addEventListener("focus", () => el.select());
         el.addEventListener("change", () => {
           sanitize(el);
-          updateSet(pid, week, sid, ex.key, i, { kg: val(kg), reps: val(reps) });
+          updateSet(pid, week, sid, ex.key, i, data({ kg, reps, neg: negInput }));
           // copy the new value down to this exercise's unticked sets below, so you only tap ✓
-          const field = el === kg ? "kg" : "reps";
+          const field = el === kg ? "kg" : el === reps ? "reps" : "neg";
           if (el.value === "") return;
           allRows.filter(r => r.ex === ex && r.i > i && !r.row.classList.contains("done")).forEach(r => {
             r[field].value = el.value;
-            updateSet(pid, week, sid, ex.key, r.i, { kg: val(r.kg), reps: val(r.reps) });
+            updateSet(pid, week, sid, ex.key, r.i, data(r));
           });
         });
       });
@@ -114,9 +128,9 @@ export function renderSession(root, ctx, week, sid) {
       check.addEventListener("click", () => {
         primeAudio();
         const wasDone = row.classList.contains("done");
-        sanitize(kg); sanitize(reps);
-        updateSet(pid, week, sid, ex.key, i, { kg: val(kg), reps: val(reps), rpe: rpe.value ? Number(rpe.value) : "", done: !wasDone });
-        row.classList.toggle("done", !wasDone); check.setAttribute("aria-pressed", String(!wasDone));
+        [kg, reps, negInput].filter(Boolean).forEach(sanitize);
+        updateSet(pid, week, sid, ex.key, i, { ...data({ kg, reps, neg: negInput }), rpe: rpe.value ? Number(rpe.value) : "", done: !wasDone });
+        row.classList.toggle("done", !wasDone); subRow?.classList.toggle("done", !wasDone); check.setAttribute("aria-pressed", String(!wasDone));
         if (!wasDone) {
           if (navigator.vibrate && getState().settings.vibrate) navigator.vibrate(15);
           // carry the weight forward into the next unticked set of this exercise if you changed it
@@ -127,8 +141,8 @@ export function renderSession(root, ctx, week, sid) {
         }
         updateProgress(); renderFinish();
       });
-      allRows.push({ ex, i, row, kg, reps });
-      table.append(row);
+      allRows.push({ ex, i, row, kg, reps, neg: negInput });
+      table.append(...[row, subRow].filter(Boolean));
     });
     card.append(table);
     return card;
@@ -167,7 +181,7 @@ export function renderSession(root, ctx, week, sid) {
     } else {
       finishBox.append(h("button.btn.block" + (d === totalSets ? ".primary" : ""), { type: "button", onclick: () => {
         if (d < totalSets && !confirm(`${totalSets - d} sets aren't ticked. Finish anyway?`)) return;
-        finishSession(pid, week, sid, true); toast("Session saved. Good work!"); location.hash = "#/today";
+        finishSession(pid, week, sid, true); const dur = sessionDuration(log()); toast(`Session saved${dur ? ` · ${fmtDuration(dur.minutes)}` : ""}. Good work!`); location.hash = "#/today";
       } }, d === totalSets ? "Finish session" : `Finish session (${d}/${totalSets})`));
     }
     if (l) finishBox.append(h("button.btn.link", { type: "button", onclick: () => { if (confirm("Clear everything logged in this session?")) { resetSession(pid, week, sid); ctx.rerender(); } } }, "Clear this session's log"));

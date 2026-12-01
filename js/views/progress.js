@@ -1,7 +1,7 @@
 import { h, icon, fmtDate } from "../dom.js";
 import { weekOf } from "../program.js";
 import { activeProgram, getState } from "../store.js";
-import { liftSummaries, weeklyStats, streak, fmtKg } from "../stats.js";
+import { liftSummaries, weeklyStats, streak, fmtKg, fmtDuration } from "../stats.js";
 import { barChart, sparkline } from "../charts.js";
 import { emptyProgram } from "./common.js";
 
@@ -19,7 +19,8 @@ export function renderProgress(root) {
   root.append(h("div.tiles",
     tile("Streak", String(streak(state, program)), "wk", icon("flame", 16)),
     tile("This week", thisWeek ? `${thisWeek.done}/${thisWeek.required}` : "–", thisWeek?.optionalDone ? `+${thisWeek.optionalDone}` : ""),
-    tile("Sessions", String(totalDone), "")));
+    tile("Sessions", String(totalDone), ""),
+    tile("Gym time", thisWeek ? fmtHours(thisWeek.minutes) : "–", "this week", icon("timer", 16))));
   if (!totalDone && !lifts.length) {
     root.append(h("p.muted.pad", "Your numbers show up here once you've logged a few sets.")); return;
   }
@@ -41,6 +42,15 @@ export function renderProgress(root) {
       tipTitle: `Week ${w.week}: ${w.sets} sets`, tip: `${w.tonnage.toLocaleString("en-GB")} kg moved · ${w.done}/${w.required} sessions${w.optionalDone ? ` +${w.optionalDone} optional` : ""}` })),
       { ariaLabel: "Completed sets per week" })));
 
+  const totalMin = weeks.reduce((n, w) => n + w.minutes, 0);
+  if (totalMin > 0) {
+    root.append(h("section.card", h("h3.card-title", "Time in the gym"), h("p.card-sub", `Per week · ${fmtDuration(totalMin)} in total`),
+      barChart(shown.map(w => ({ x: String(w.week), value: Math.round(w.minutes / 6) / 10, highlight: w.week === cur,
+        tipTitle: `Week ${w.week}: ${fmtDuration(w.minutes)}`, tip: `${w.done + w.optionalDone} sessions` })),
+        { ariaLabel: "Hours in the gym per week" }),
+      h("p.fine", "Hours, from your first ticked set to Finish.")));
+  }
+
   const prs = liftSummaries(state).filter(l => l.heaviest?.top || l.bestE);
   if (prs.length) {
     root.append(h("h3.section-title", "Personal records"),
@@ -53,3 +63,4 @@ export function renderProgress(root) {
   }
 }
 const tile = (label, value, unit, ic) => h("div.tile", h("div.tile-label", ic || null, label), h("div.tile-value", value, unit ? h("small", " " + unit) : null));
+const fmtHours = m => (m < 60 ? `${m}m` : `${Math.floor(m / 60)}h${String(m % 60).padStart(2, "0")}`);

@@ -25,8 +25,9 @@ async function acquireLock() { try { if (wantLock && "wakeLock" in navigator && 
 function releaseLock() { wantLock = false; lock?.release().catch(() => {}); lock = null; }
 document.addEventListener("visibilitychange", acquireLock);
 
-let lastPath = null;
+let lastPath = null, cleanups = [];
 function render() {
+  cleanups.forEach(f => f()); cleanups = [];
   const raw = location.hash.slice(1) || "/today";
   const [path, qs] = raw.split("?");
   const route = routes.find(([re]) => re.test(path));
@@ -35,7 +36,7 @@ function render() {
   releaseLock();
   const scroll = path === lastPath ? window.scrollY : 0;
   app.replaceChildren();
-  const ctx = { rerender: render, wakeLock: () => { wantLock = true; acquireLock(); } };
+  const ctx = { rerender: render, wakeLock: () => { wantLock = true; acquireLock(); }, onLeave: f => cleanups.push(f) };
   view(app, ctx, ...path.match(re).slice(1), new URLSearchParams(qs || ""));
   document.querySelectorAll(".tabbar a").forEach(a => a.classList.toggle("active", a.dataset.tab === tab));
   window.scrollTo(0, scroll); lastPath = path;
@@ -53,4 +54,19 @@ window.addEventListener("hashchange", render);
 initTimer();
 render();
 
-if ("serviceWorker" in navigator && location.protocol !== "file:") navigator.serviceWorker.register("sw.js").catch(() => {});
+// --- updates: check whenever the app comes to the foreground; reload once a new version takes over ---
+if ("serviceWorker" in navigator && location.protocol !== "file:") {
+  const hadController = !!navigator.serviceWorker.controller;
+  navigator.serviceWorker.register("sw.js", { updateViaCache: "none" }).then(reg => {
+    document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") reg.update().catch(() => {}); });
+  }).catch(() => {});
+  let reloading = false;
+  navigator.serviceWorker.addEventListener("controllerchange", () => {
+    if (!hadController || reloading) return; // first install: nothing to replace
+    reloading = true;
+    const go = () => location.reload();
+    // don't yank the page while you're typing a number; values are saved on change
+    if (document.activeElement?.matches("input, select")) document.activeElement.addEventListener("blur", go, { once: true });
+    else go();
+  });
+}

@@ -1,4 +1,5 @@
 import { h, icon, fmtDate, toast } from "../dom.js";
+import { APP_VERSION } from "../version.js";
 import { parseProgram } from "../csv.js";
 import { getState, activeProgram, addProgram, setActive, deleteProgram, setStart, setSetting, exportJSON, importJSON, resetAll } from "../store.js";
 
@@ -85,7 +86,7 @@ export function renderSettings(root, ctx, query) {
     program ? h("button.btn.link.danger", { type: "button", onclick: () => { if (confirm(`Delete "${program.name}" and all its logs?`)) { deleteProgram(program.id); ctx.rerender(); } } }, "Delete active program") : null,
     h("button.btn.link.danger", { type: "button", onclick: () => { if (confirm("Erase all programs and logs on this device?")) { resetAll(); location.hash = "#/today"; } } }, "Erase everything")));
 
-  root.append(h("p.fine.center", "Gymboard · data stays on this device"));
+  root.append(h("p.fine.center", `Gymboard version ${APP_VERSION} · data stays on this device`));
 
   if (query.get("example") && !program) loadExample();
 

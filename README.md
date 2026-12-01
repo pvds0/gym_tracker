@@ -6,6 +6,8 @@ Your training program, ready for the gym. Upload a program CSV and you get:
 - **Session**: all exercises stacked top to bottom, with supersets grouped. Every set is pre-filled with the target or last time's weight; tap ✓ when you've done it.
 - **Rest timer**: starts on ✓ (after the last exercise of a superset), with ±15 s, beep and vibrate.
 - **Auto progression**: hit every target (AMRAP included) and next time the weight is pre-filled one step higher.
+- **Session timer**: runs from your first ticked set to Finish. Each session shows its time, and Progress shows hours in the gym per week.
+- **Negatives**: sets like pull-ups can have a 1b row for slow negatives (`Neg` column).
 - **Last time**: shown next to each exercise; tap a name for its full history and e1RM chart.
 - **Progress**: estimated 1RM per lift, PRs, weekly volume and a week streak (optional sessions don't count against it).
 - **Easier weeks**: every exercise drops its last set automatically.
@@ -42,7 +44,7 @@ Then, on your phone:
 ## Updating your program
 Edit the CSV and upload it again (Settings → Upload CSV). If the `# program:` name matches, the program is updated in place and your logs are kept.
 
-When you change app files on the host, bump `VERSION` in `sw.js` so phones fetch the new version.
+When you change app files, bump **both** `VERSION` in `sw.js` and `APP_VERSION` in `js/version.js`. The app checks for a new version whenever it comes to the foreground and reloads itself once it's installed. Settings shows the version you're on.
 
 ## CSV format
 UTF-8, comma- or semicolon-separated (Excel exports both). Start from `templates/program-template.csv`; `examples/hybrid-plan.csv` is a full 12-week example.
@@ -72,6 +74,7 @@ UTF-8, comma- or semicolon-separated (Excel exports both). Start from `templates
 | Rest | | `90`, `1:30` | Rest in seconds. Default: 120, or 60 in a superset. |
 | Per | | `hand`, `side`, `leg`, `arm` | Weight per hand / reps per side |
 | Notes | | `3 s up, 3 s down` | Tempo, cues, swaps |
+| Neg | | `2`, `1-2` | Slow negatives right after each set (e.g. pull-ups). The set shows as 1a (reps) and 1b (negatives). |
 | Step | | `2`, `1.25`, `0` | Weight added when you hit every target. If blank: +2.5 kg, or for dumbbells (Per hand/arm) +1 kg under 10 kg and +2 kg above. `0` = never increase. |
 
 ¹ Not needed when Reps is a comma list.

@@ -140,3 +140,13 @@ Requested by the user: "if I can do the AMRAP set with the set target, the follo
 - **Rest:** 2:30 → 2:00, 2:00 → 1:30, 3:00 → 2:30.
 - **Rep progression** in rep ranges: last reps + 1 per set, capped at the top; below the bottom → the bottom. When the weight goes up, reps restart at the bottom. Same green notice as weight. Holds in easier weeks and when the logged RPE was above target.
 - **Copy-down:** editing the reps or kg of a set copies the value to the unticked sets below it.
+
+## Addendum 2026-12-01 (2): feedback round 2
+- **Updates:** the precache bypasses the HTTP cache, the app checks for updates whenever it comes to the foreground, and it reloads once when a new version takes over (after you leave the field you're typing in). The version is shown in Settings. Before this change, the phone stayed on an old version and never got rep progression.
+- **Gym C:** B1 bent-knee calf hold + B2 hanging leg raise; cable crunch on its own (different stations).
+- **Negatives:** new CSV column `Neg`. Each set shows "1a" (reps) and "1b" (negatives), logged in the same set and ticked together; editing copies down. Summaries show "3+2n".
+- **Pull-up volume** (no extra days):
+  - Gym A pull-ups: 6 × 2-3 + 2 negatives, RPE 8, 1:30 rest. Weeks 8-12: 5 × 3-5 + 1 negative, RPE 8-9, 2:00.
+  - Gym C chin-ups: 4 × 3-5 + 1 negative. Weeks 8-12: 4 × 4-6 + 1.
+- **Gym A:** cable triceps pushdown (straight bar) replaces the overhead extension; hammer curl replaces the dumbbell curl. These start a new history; the hammer curl shares its history with Gym D.
+- **Session timer:** a live clock in the session header, starting at the first ticked set. Duration = first ticked set → Finish (or the last set, if Finish was tapped more than 15 min later). Sets ticked after a gap of more than 45 min count as catch-up, not gym time; the block with the most sets is used. Durations show on session rows and in the finish toast. Progress has a "Gym time" tile for this week and a "Time in the gym" chart in hours per week.
