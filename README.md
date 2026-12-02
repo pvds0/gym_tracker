@@ -1,6 +1,6 @@
 # Gymboard
 
-A mobile-first gym schedule. Upload a training program as a CSV and Gymboard turns it into today's session, with every set ready to tick off. It moves the weights and reps up for you, times your rests, and tracks your progress.
+A mobile-first gym schedule. Pick one of 17 ready-made programs or upload your own as a CSV, and Gymboard turns it into today's session, with every set ready to tick off. It moves the weights and reps up for you, times your rests, and tracks your progress.
 
 It's built for a phone in the gym: one hand, big buttons, the exercises stacked top to bottom. It works offline and installs on your home screen. There are no accounts and no server; your data stays on your device.
 
@@ -11,6 +11,11 @@ It's built for a phone in the gym: one hand, big buttons, the exercises stacked 
 </p>
 
 ## Features
+
+**Programs and schedule**
+- **17 templates:** 8-week programs for hypertrophy, powerlifting, powerbuilding, athletics and hybrid training (3, 4 or 5 days each) and push/pull/legs (3 or 6 days).
+- **Your own program:** upload a CSV; uploading it again later updates it and keeps your logs.
+- **Your schedule:** choose the weekday for each session, or move one session to another day for a single week.
 
 **In the gym**
 - **Today:** opens on the session planned for today, or the first one you haven't done yet this week.
@@ -38,7 +43,8 @@ It's built for a phone in the gym: one hand, big buttons, the exercises stacked 
 2. Add it to your home screen:
    - **iPhone:** in **Safari**, tap Share → *Add to Home Screen*. Firefox and other browsers on iPhone don't pick up the app icon.
    - **Android:** in Chrome, open the menu → *Install app*.
-3. Tap **Try the example plan**, or go to Settings → **Upload CSV** for your own program.
+3. Tap **Choose a template** and pick a program, or go to Settings → **Upload CSV** for your own.
+4. Under Settings → **Schedule**, set the days you train.
 
 ### Run it locally
 ```bash
@@ -52,6 +58,25 @@ It's a static site with no build step:
 - **Netlify Drop:** drag the folder onto <https://app.netlify.com/drop>.
 
 Offline mode and installing to the home screen need https, which both hosts provide.
+
+## Templates
+
+| Type | Days | Focus |
+|---|---|---|
+| Hypertrophy | 3 · 4 · 5 | Muscle size: moderate weights, 6-15 reps, plenty of sets |
+| Powerlifting | 3 · 4 · 5 | Squat, bench and deadlift with AMRAP top sets |
+| Powerbuilding | 3 · 4 · 5 | Heavy main lifts first, then bodybuilding work |
+| Athletics | 3 · 4 · 5 | Speed and power: sprints, jumps, Olympic-lift variations, strength |
+| Hybrid | 3 · 4 · 5 | Strength for people who also run (gym days only) |
+| PPL | 3 · 6 | Push / pull / legs |
+
+Every template is an 8-week block:
+- weeks 1-3 build volume;
+- week 4 is an easier week;
+- weeks 5-7 get heavier;
+- week 8 is an easier week.
+
+The templates contain no weights. In week 1, pick weights that feel like RPE 7; from then on the app adds reps and weight. The CSVs are in [`templates/`](templates/). Download one, change it, and upload it as your own program.
 
 ## Writing a program
 
@@ -70,8 +95,8 @@ Pull day,Thu,,Pull-ups,,4,3-5,BW,8,90,,,,1
 ```
 
 - **[CSV format reference](docs/csv-format.md):** every column and setting, with examples.
-- **[`templates/program-template.csv`](templates/program-template.csv):** a blank starting point.
-- **[`examples/hybrid-plan.csv`](examples/hybrid-plan.csv):** a full 12-week program (Re-entry → Build → Strength).
+- **[`templates/blank.csv`](templates/blank.csv):** a small example that uses every column.
+- **[`templates/`](templates/):** the 17 programs above, ready to copy.
 
 To change a program, edit the CSV and upload it again. A file with the same `# program:` name updates the loaded program and keeps your logs.
 
@@ -86,7 +111,7 @@ To change a program, edit the CSV and upload it again. A file with the same `# p
 No dependencies and no build step: plain HTML, CSS and JavaScript modules.
 
 ```bash
-npm test           # parser, progression and stats tests (Node ≥ 20)
+npm test           # parser, progression, stats and template tests (Node ≥ 20)
 ```
 
 ```
@@ -98,9 +123,16 @@ js/stats.js                  history, progression, e1RM, volume, durations
 js/store.js                  state in localStorage, backup/restore
 js/timer.js, js/charts.js    rest timer, SVG charts
 js/views/                    one module per screen
+templates/                   program templates + index.json (listed in Settings)
 sw.js, manifest.webmanifest  offline support and install metadata
 ```
 
 **Releasing a change.** Bump `APP_VERSION` in `js/version.js` and `VERSION` in `sw.js` together. Installed apps check for a new version whenever they come to the foreground and reload once it's ready. Settings shows the version that's running. Record each version in [CHANGELOG.md](CHANGELOG.md).
 
 **Further reading.** [docs/design.md](docs/design.md) covers how the app works and why: the screens, the progression rules, session timing and the data model.
+
+**Adding a template.** Put the CSV in `templates/` and add it to `templates/index.json`. The tests check that every template parses cleanly, runs 8 weeks, and doesn't repeat an exercise within a session.
+
+## License
+
+[MIT](LICENSE) © pvds0

@@ -1,0 +1,45 @@
+# program: Athletics · 5 days
+# phase: 1 | Foundation | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Foundation
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Power
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Acceleration,Mon,,A-skip,,3,20m,BW,,60,,"Drill: tall posture, quick feet",,
+Acceleration,Mon,,Acceleration sprint,1-4,5,20m,BW,,120,,From a 3-point start,,
+Acceleration,Mon,,Acceleration sprint,5-8,6,20m,BW,,120,,From a 3-point start,,
+Acceleration,Mon,,Broad jump,,4,3,BW,,90,,Full rest; every rep fast,,
+Acceleration,Mon,,Back squat,1-4,4,5-6,,8,180,,,,
+Acceleration,Mon,,Back squat,5-8,4,3-5,,8,180,,,,
+Acceleration,Mon,,Nordic curl,,3,4-6,BW,8,120,,Lower as slowly as you can,,
+Upper strength,Tue,,Medicine ball chest pass,,4,5,,,60,,Full rest; every rep fast,,
+Upper strength,Tue,,Bench press,1-4,3,6-8,,8,150,,,,
+Upper strength,Tue,,Bench press,5-8,4,4-6,,8,150,,,,
+Upper strength,Tue,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper strength,Tue,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper strength,Tue,,Overhead press,,3,6-8,,8,120,,,,
+Upper strength,Tue,,Dumbbell row,,3,8-10,,8,90,arm,,,
+Plyos & core,Wed,,Pogo hops,1-4,3,15,BW,,60,,"Stiff ankles, quick contacts",,
+Plyos & core,Wed,,Pogo hops,5-8,3,20,BW,,60,,"Stiff ankles, quick contacts",,
+Plyos & core,Wed,,Lateral bound,1-4,3,4,BW,,90,side,Stick each landing for 2 s,,
+Plyos & core,Wed,,Lateral bound,5-8,3,5,BW,,90,side,Stick each landing for 2 s,,
+Plyos & core,Wed,,Single-leg hop,,3,5,BW,,90,leg,Hop forward; stick the last landing,,
+Plyos & core,Wed,,Copenhagen plank,,3,20-30s,BW,8,60,side,,,
+Plyos & core,Wed,,Pallof press,,3,10-12,,8,45,side,,,
+Plyos & core,Wed,,Dead bug,,3,8-10,BW,8,45,side,,,
+Max velocity,Fri,,A-skip,,3,20m,BW,,60,,"Drill: tall posture, quick feet",,
+Max velocity,Fri,,Flying sprint,1-4,4,20m,BW,,180,,"20 m build-up, then flat out",,
+Max velocity,Fri,,Flying sprint,5-8,5,30m,BW,,180,,"20 m build-up, then flat out",,
+Max velocity,Fri,,Depth jump,1-4,3,4,BW,,120,,Low box; minimal ground contact,,
+Max velocity,Fri,,Depth jump,5-8,4,4,BW,,120,,Low box; minimal ground contact,,
+Max velocity,Fri,,Hang power clean,1-4,4,3,,7,150,,"Fast and crisp, not heavy",,
+Max velocity,Fri,,Hang power clean,5-8,5,2-3,,7,150,,"Fast and crisp, not heavy",,
+Max velocity,Fri,,Trap-bar deadlift,1-4,3,5,,8,180,,,5,
+Max velocity,Fri,,Trap-bar deadlift,5-8,4,3-4,,8,180,,,5,
+Single-leg strength,Sat,,Bulgarian split squat,,3,8-10,,8,90,leg,Dumbbell weight is per hand,2,
+Single-leg strength,Sat,,Single-leg Romanian deadlift,,3,8,,8,75,leg,,,
+Single-leg strength,Sat,,Step-up,,3,8-10,,8,75,leg,,,
+Single-leg strength,Sat,,Single-leg calf raise,,3,10-12,,8,60,leg,,,
+Single-leg strength,Sat,,Tibialis raise,,3,15-20,,8,45,,,,
+Single-leg strength,Sat,,Side plank,,3,30-45s,BW,8,45,side,,,

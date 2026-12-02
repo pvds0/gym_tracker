@@ -1,0 +1,31 @@
+# program: PPL · 3 days
+# phase: 1 | Volume | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Volume
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Intensity
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Push,Mon,,Bench press,1-4,3,6-8,,8,150,,,,
+Push,Mon,,Bench press,5-8,4,5-7,,8,150,,,,
+Push,Mon,,Overhead press,,3,8-10,,8,120,,,,
+Push,Mon,,Incline dumbbell press,,3,10-12,,8,90,hand,,,
+Push,Mon,,Cable fly,,3,12-15,,9,60,,,,
+Push,Mon,A,Lateral raise,,3,12-15,,9,60,hand,,,
+Push,Mon,A,Cable triceps pushdown,,3,10-12,,9,60,,,,
+Pull,Wed,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Pull,Wed,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Pull,Wed,,Barbell row,1-4,3,8-10,,8,120,,,,
+Pull,Wed,,Barbell row,5-8,4,6-8,,8,120,,,,
+Pull,Wed,,Seated cable row,,3,10-12,,8,90,,,,
+Pull,Wed,A,Face pull,,3,15-20,,9,60,,,,
+Pull,Wed,A,Rear-delt fly,,3,15-20,,9,60,hand,,,
+Pull,Wed,,Dumbbell curl,,3,10-12,,9,60,hand,,,
+Legs,Fri,,Back squat,1-4,3,6-8,,8,180,,,,
+Legs,Fri,,Back squat,5-8,4,5-7,,8,180,,,,
+Legs,Fri,,Romanian deadlift,,3,8-10,,8,150,,,,
+Legs,Fri,,Leg press,,3,10-12,,8,120,,,,
+Legs,Fri,A,Leg extension,,3,12-15,,8,75,,,,
+Legs,Fri,A,Seated leg curl,,3,10-12,,8,75,,,,
+Legs,Fri,,Standing calf raise,,3,10-15,,9,60,,Pause at the bottom,,
+Legs,Fri,,Hanging leg raise,,3,10-15,BW,8,60,,,,

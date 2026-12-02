@@ -1,0 +1,41 @@
+# program: Hypertrophy · 4 days
+# phase: 1 | Volume | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Volume
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Intensity
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Upper A,Mon,,Bench press,1-4,3,8-10,,8,150,,,,
+Upper A,Mon,,Bench press,5-8,4,6-8,,8,150,,,,
+Upper A,Mon,,Barbell row,1-4,3,8-10,,8,120,,,,
+Upper A,Mon,,Barbell row,5-8,4,6-8,,8,120,,,,
+Upper A,Mon,,Incline dumbbell press,,3,10-12,,8,90,hand,,,
+Upper A,Mon,,Lat pulldown,,3,10-12,,8,90,,,,
+Upper A,Mon,A,Lateral raise,,3,12-15,,9,60,hand,,,
+Upper A,Mon,A,Cable triceps pushdown,,3,10-12,,9,60,,,,
+Upper A,Mon,,Dumbbell curl,,3,10-12,,9,60,hand,,,
+Lower A,Tue,,Back squat,1-4,3,8-10,,8,150,,,,
+Lower A,Tue,,Back squat,5-8,4,6-8,,8,150,,,,
+Lower A,Tue,,Romanian deadlift,1-4,3,8-10,,8,120,,,,
+Lower A,Tue,,Romanian deadlift,5-8,4,6-8,,8,120,,,,
+Lower A,Tue,,Leg press,,3,12-15,,8,120,,,,
+Lower A,Tue,,Seated leg curl,,3,10-12,,8,75,,,,
+Lower A,Tue,,Standing calf raise,,3,10-15,,9,60,,Pause at the bottom,,
+Lower A,Tue,,Cable crunch,,3,12-15,,8,60,,,,
+Upper B,Thu,,Overhead press,1-4,3,8-10,,8,150,,,,
+Upper B,Thu,,Overhead press,5-8,4,6-8,,8,150,,,,
+Upper B,Thu,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper B,Thu,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper B,Thu,,Dumbbell bench press,,3,10-12,,8,90,hand,,,
+Upper B,Thu,,Seated cable row,,3,10-12,,8,90,,,,
+Upper B,Thu,A,Rear-delt fly,,3,15-20,,9,60,hand,,,
+Upper B,Thu,A,"Overhead triceps extension, cable",,3,10-12,,9,60,,,,
+Upper B,Thu,,Hammer curl,,3,10-12,,9,60,hand,,,
+Lower B,Fri,,Deadlift,1-4,3,6-8,,8,180,,,5,
+Lower B,Fri,,Deadlift,5-8,3,5-6,,8,180,,,5,
+Lower B,Fri,,Bulgarian split squat,,3,8-10,,8,90,leg,Dumbbell weight is per hand,2,
+Lower B,Fri,,Leg extension,,3,12-15,,8,75,,,,
+Lower B,Fri,,Lying leg curl,,3,10-12,,8,75,,,,
+Lower B,Fri,,Standing calf raise,,3,10-15,,9,60,,Pause at the bottom,,
+Lower B,Fri,,Hanging leg raise,,3,10-15,BW,8,60,,,,

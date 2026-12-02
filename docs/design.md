@@ -23,7 +23,18 @@ Gymboard is a personal training log for one lifter. Its main use is on a phone i
 | **Program** | All weeks with phase, dates and session status; the current week is open. Any session can be opened to log ahead or catch up. |
 | **Exercise** | Every logged session of one exercise, its best e1RM, heaviest weight, and an e1RM chart. |
 | **Progress** | Streak, this week's sessions, total sessions, gym time; e1RM per lift with sparklines; completed sets per week; time in the gym per week; personal records. |
-| **Settings** | Upload a CSV (validated, with row/column errors), load the example plan, set the start date, switch or delete programs, back up and restore, sound and vibration toggles, version number. |
+| **Settings** | Start from a template, upload a CSV (validated, with row/column errors), set the start date and the weekly schedule, switch or delete programs, back up and restore, sound and vibration toggles, version number. |
+
+## Templates and schedule
+
+- **Templates:** 17 CSVs in `templates/`, listed in `templates/index.json` (type, days, summary) and shown in Settings by type.
+  - Each is an 8-week block: weeks 1-3 volume, week 4 easier, weeks 5-7 heavier, week 8 easier.
+  - They have no weights and no start date: week 1 starts on the Monday of the week you load the template, and you pick your weights in week 1.
+  - Hybrid templates hold gym days only.
+- **Weekly schedule** (Settings → Schedule): the weekday per session, which overrides the CSV's Day. "No fixed day" is allowed.
+- **One-week move** (the date in the session header): moves that session within its own week only.
+- **Which day wins:** for a given week, a one-week move, then the weekly schedule, then the CSV. All dates in the app (Today's pick, week lists, the Program view) come from this one rule.
+- **Kept on update:** uploading a CSV with the same program name keeps the schedule and the moves.
 
 ## Logging rules
 
@@ -65,7 +76,9 @@ All state is one JSON object in `localStorage` (`gymboard.v1`):
 
 ```
 { version: 1,
-  programs: [ { id, name, start, phases, deload, firstWeek, lastWeek, sessions: [ { id, name, day, optional, rows: [...] } ] } ],
+  programs: [ { id, name, start, phases, deload, firstWeek, lastWeek, sessions: [ { id, name, day, optional, rows: [...] } ],
+                days?: { "<sessionId>": weekday | null },          // weekly schedule
+                moves?: { "<week>|<sessionId>": weekday } } ],      // one-week moves
   activeId,
   logs: { "<programId>|<week>|<sessionId>": { finishedAt?, sets: { "<exercise key>": [ { kg, reps, neg?, rpe?, done, at } ] } } },
   settings: { sound, vibrate },
@@ -94,3 +107,5 @@ All state is one JSON object in `localStorage` (`gymboard.v1`):
 | Optional sessions via "(optional)" in the name | No extra column needed; reads naturally in the file. |
 | Negatives as a column, shown as 1a/1b | Keeps "reps then negatives" one set, as it's trained. |
 | Catch-up ticks excluded from gym time | Sets ticked the next day otherwise turned into 28-hour sessions. |
+| Templates without weights | Nobody's starting weights are the same; one week of picking weights by feel is enough for the progression to take over. |
+| Schedule stored next to the program, not in the CSV | The same template works for everyone; your days survive uploading a new version of the CSV. |

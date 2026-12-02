@@ -1,0 +1,32 @@
+# program: Hybrid · 3 days
+# phase: 1 | Volume | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Volume
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Strength
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Full body A,Mon,,Pogo hops,1-4,3,15,BW,,60,,"Stiff ankles, quick contacts",,
+Full body A,Mon,,Pogo hops,5-8,3,20,BW,,60,,"Stiff ankles, quick contacts",,
+Full body A,Mon,,Back squat,1-4,3,6-8,,8,150,,,,
+Full body A,Mon,,Back squat,5-8,4,4-6,,8,150,,,,
+Full body A,Mon,,Bench press,1-4,3,6-8,,8,150,,,,
+Full body A,Mon,,Bench press,5-8,4,4-6,,8,150,,,,
+Full body A,Mon,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Full body A,Mon,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Full body A,Mon,,Single-leg calf raise,,3,10-15,,8,60,leg,,,
+Full body A,Mon,,Copenhagen plank,,3,20-30s,BW,8,60,side,,,
+Full body B,Wed,,Box jump,1-4,3,4,BW,,90,,"Step down, don't jump down",,
+Full body B,Wed,,Box jump,5-8,4,3,BW,,90,,"Step down, don't jump down",,
+Full body B,Wed,,Trap-bar deadlift,1-4,3,5-6,,8,180,,,5,
+Full body B,Wed,,Trap-bar deadlift,5-8,4,3-5,,8,180,,,5,
+Full body B,Wed,,Overhead press,,3,6-8,,8,120,,,,
+Full body B,Wed,,Chest-supported row,,3,8-10,,8,90,,,,
+Full body B,Wed,,Nordic curl,,3,4-6,BW,8,120,,Lower as slowly as you can,,
+Full body B,Wed,,Dead bug,,3,8-10,BW,8,45,side,,,
+Full body C,Fri,,Bulgarian split squat,,3,8-10,,8,90,leg,Dumbbell weight is per hand,2,
+Full body C,Fri,,Single-leg Romanian deadlift,,3,8-10,,8,75,leg,,,
+Full body C,Fri,,Incline dumbbell press,,3,8-12,,8,90,hand,,,
+Full body C,Fri,,Lat pulldown,,3,8-12,,8,90,,,,
+Full body C,Fri,,Tibialis raise,,3,15-20,,8,45,,,,
+Full body C,Fri,,Side plank,,3,30-45s,BW,8,45,side,,,

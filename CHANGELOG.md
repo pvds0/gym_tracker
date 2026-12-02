@@ -7,6 +7,12 @@ Each version matches `APP_VERSION` in `js/version.js`; Settings shows the versio
 - Backup reminder on Today when the last backup is more than two weeks old
 - Ask the browser to keep storage permanently
 
+## 7 · 2026-12-02
+- **17 program templates:** hypertrophy, powerlifting, powerbuilding, athletics and hybrid (3, 4 or 5 days) and push/pull/legs (3 or 6 days). All are 8-week blocks, and you start one from Settings.
+- **Schedule:** choose the weekday for each session in Settings, or move one session to another day for a single week from its date in the session header.
+- Removed the personal example plan; tests use an anonymised fixture.
+- MIT license.
+
 ## 6 · 2026-12-01
 Cleanup.
 - Removed unused code; internal helpers are no longer exported.
@@ -18,12 +24,12 @@ Cleanup.
 - **Negatives:** new `Neg` column; sets show as 1a (reps) and 1b (negatives).
 - **Session clock** from the first set to Finish. Durations show on sessions, and Progress shows time in the gym per week. Catch-up ticks don't count.
 - **Reliable updates:** the app checks for a new version when it comes to the foreground and reloads itself. The version is shown in Settings.
-- Hybrid plan: more pull-up and chin-up sets with fewer reps plus negatives; calf hold + hanging leg raise superset (cable crunch on its own); cable triceps pushdown and hammer curl in Gym A.
+- Example plan: more pull-up and chin-up sets with fewer reps plus negatives; calf hold + hanging leg raise superset (cable crunch on its own); cable triceps pushdown and hammer curl in its upper-body day.
 
 ## 4 · 2026-12-01
 - **Rep progression:** +1 rep per set within a range, with reps resetting when the weight goes up.
 - **Copy-down:** editing a set's kg or reps fills in the unticked sets below.
-- Hybrid plan: Copenhagen plank superset in Gym B; shorter rests (2:30 → 2:00, 2:00 → 1:30, 3:00 → 2:30).
+- Example plan: Copenhagen plank superset on the legs day; shorter rests (2:30 → 2:00, 2:00 → 1:30, 3:00 → 2:30).
 
 ## 3 · 2026-11-30
 - Home-screen icon fix: constant page title, PNG icons, sized apple-touch-icon.

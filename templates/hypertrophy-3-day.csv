@@ -1,0 +1,35 @@
+# program: Hypertrophy · 3 days
+# phase: 1 | Volume | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Volume
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Intensity
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Full body A,Mon,,Back squat,1-4,3,8-10,,8,150,,,,
+Full body A,Mon,,Back squat,5-8,4,6-8,,8,150,,,,
+Full body A,Mon,,Bench press,1-4,3,8-10,,8,150,,,,
+Full body A,Mon,,Bench press,5-8,4,6-8,,8,150,,,,
+Full body A,Mon,,Chest-supported row,1-4,3,10-12,,8,90,,,,
+Full body A,Mon,,Chest-supported row,5-8,4,8-10,,8,90,,,,
+Full body A,Mon,A,Lateral raise,,3,12-15,,9,60,hand,,,
+Full body A,Mon,A,Cable triceps pushdown,,3,10-12,,9,60,,,,
+Full body A,Mon,,Hanging leg raise,,3,10-15,BW,8,60,,,,
+Full body B,Wed,,Romanian deadlift,1-4,3,8-10,,8,120,,,,
+Full body B,Wed,,Romanian deadlift,5-8,4,6-8,,8,120,,,,
+Full body B,Wed,,Overhead press,1-4,3,8-10,,8,150,,,,
+Full body B,Wed,,Overhead press,5-8,4,6-8,,8,150,,,,
+Full body B,Wed,,Lat pulldown,1-4,3,10-12,,8,90,,,,
+Full body B,Wed,,Lat pulldown,5-8,4,8-10,,8,90,,,,
+Full body B,Wed,A,Seated leg curl,,3,10-12,,8,75,,,,
+Full body B,Wed,A,Incline dumbbell curl,,3,10-12,,9,60,hand,,,
+Full body B,Wed,,Cable crunch,,3,12-15,,8,60,,,,
+Full body C,Fri,,Leg press,1-4,3,10-12,,8,120,,,,
+Full body C,Fri,,Leg press,5-8,4,8-10,,8,120,,,,
+Full body C,Fri,,Incline dumbbell press,1-4,3,8-12,,8,90,hand,,,
+Full body C,Fri,,Incline dumbbell press,5-8,4,8-10,,8,90,hand,,,
+Full body C,Fri,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Full body C,Fri,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Full body C,Fri,A,Walking lunge,,3,10-12,,8,75,leg,,,
+Full body C,Fri,A,Face pull,,3,15-20,,9,60,,,,
+Full body C,Fri,,Standing calf raise,,3,10-15,,9,60,,Pause at the bottom,,

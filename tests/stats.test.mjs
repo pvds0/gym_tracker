@@ -4,7 +4,7 @@ import { readFileSync } from "node:fs";
 import { parseProgram } from "../js/csv.js";
 import { e1rm, exerciseHistory, summarizeSets, weeklyStats, streak, logKey, liftSummaries } from "../js/stats.js";
 
-const { program } = parseProgram(readFileSync(new URL("../examples/hybrid-plan.csv", import.meta.url), "utf8"));
+const { program } = parseProgram(readFileSync(new URL("./fixtures/sample-program.csv", import.meta.url), "utf8"));
 program.id = "p1";
 const set = (kg, reps, at = "2026-11-16T18:00:00Z") => ({ kg, reps, done: true, at });
 

@@ -1,0 +1,39 @@
+# program: Powerlifting · 5 days
+# phase: 1 | Volume | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Volume
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Strength
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Squat,Mon,,Back squat,1-4,,"5,5,5,5+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Squat,Mon,,Back squat,5-8,,"3,3,3,3+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Squat,Mon,,Pause squat,1-4,3,5-6,,7,180,,2 s pause at the bottom,,
+Squat,Mon,,Pause squat,5-8,3,3-4,,7,180,,2 s pause at the bottom,,
+Squat,Mon,,Seated leg curl,,3,10-12,,8,75,,,,
+Squat,Mon,,Plank,,3,45s,BW,8,60,,,,
+Bench,Tue,,Bench press,1-4,,"5,5,5,5+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Bench,Tue,,Bench press,5-8,,"3,3,3,3+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Bench,Tue,,Close-grip bench press,1-4,3,6-8,,8,150,,,,
+Bench,Tue,,Close-grip bench press,5-8,3,5-6,,8,150,,,,
+Bench,Tue,,Barbell row,,4,8-10,,8,120,,,,
+Bench,Tue,,Cable triceps pushdown,,3,10-12,,9,60,,,,
+Deadlift,Wed,,Deadlift,1-4,,"5,5,5+",,8,210,,Last set AMRAP: stop 1-2 reps short of failure,5,
+Deadlift,Wed,,Deadlift,5-8,,"3,3,3+",,8,210,,Last set AMRAP: stop 1-2 reps short of failure,5,
+Deadlift,Wed,,Front squat,1-4,3,5-6,,7,180,,,,
+Deadlift,Wed,,Front squat,5-8,3,3-4,,7,180,,,,
+Deadlift,Wed,,Back extension,,3,10-12,BW,8,75,,,,
+Deadlift,Wed,,Ab wheel rollout,,3,8-12,BW,8,60,,,,
+Bench volume,Fri,,"Bench press, volume",1-4,5,6-8,,7,150,,Lighter than your top sets; crisp reps,,
+Bench volume,Fri,,"Bench press, volume",5-8,5,5-6,,7,150,,Lighter than your top sets; crisp reps,,
+Bench volume,Fri,,Overhead press,,3,6-8,,8,150,,,,
+Bench volume,Fri,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Bench volume,Fri,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Bench volume,Fri,A,Face pull,,3,15-20,,9,60,,,,
+Bench volume,Fri,A,"Overhead triceps extension, cable",,3,10-12,,9,60,,,,
+Squat & pull volume,Sat,,"Back squat, volume",1-4,4,6-8,,7,150,,Lighter than your top sets,,
+Squat & pull volume,Sat,,"Back squat, volume",5-8,4,5-6,,7,150,,Lighter than your top sets,,
+Squat & pull volume,Sat,,Romanian deadlift,,3,8-10,,8,120,,,,
+Squat & pull volume,Sat,,Bulgarian split squat,,3,8-10,,8,90,leg,Dumbbell weight is per hand,2,
+Squat & pull volume,Sat,,Chest-supported row,,3,10-12,,8,90,,,,
+Squat & pull volume,Sat,,Hammer curl,,3,10-12,,9,60,hand,,,

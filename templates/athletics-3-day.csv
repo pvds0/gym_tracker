@@ -1,0 +1,35 @@
+# program: Athletics · 3 days
+# phase: 1 | Foundation | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Foundation
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Power
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Lower power,Mon,,Pogo hops,1-4,3,15,BW,,60,,"Stiff ankles, quick contacts",,
+Lower power,Mon,,Pogo hops,5-8,3,20,BW,,60,,"Stiff ankles, quick contacts",,
+Lower power,Mon,,Box jump,1-4,4,3,BW,,90,,"Step down, don't jump down",,
+Lower power,Mon,,Box jump,5-8,5,3,BW,,90,,"Step down, don't jump down",,
+Lower power,Mon,,Hang power clean,1-4,4,3,,7,150,,"Fast and crisp, not heavy",,
+Lower power,Mon,,Hang power clean,5-8,5,2-3,,7,150,,"Fast and crisp, not heavy",,
+Lower power,Mon,,Back squat,1-4,3,5-6,,8,180,,,,
+Lower power,Mon,,Back squat,5-8,4,3-5,,8,180,,,,
+Lower power,Mon,,Nordic curl,,3,4-6,BW,8,120,,Lower as slowly as you can,,
+Lower power,Mon,,Copenhagen plank,,3,20-30s,BW,8,60,side,,,
+Upper & reactive,Wed,,Medicine ball chest pass,,4,5,,,60,,Full rest; every rep fast,,
+Upper & reactive,Wed,,Lateral bound,1-4,3,4,BW,,90,side,Stick each landing for 2 s,,
+Upper & reactive,Wed,,Lateral bound,5-8,3,5,BW,,90,side,Stick each landing for 2 s,,
+Upper & reactive,Wed,,Bench press,1-4,3,6-8,,8,150,,,,
+Upper & reactive,Wed,,Bench press,5-8,4,4-6,,8,150,,,,
+Upper & reactive,Wed,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper & reactive,Wed,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper & reactive,Wed,,Single-leg Romanian deadlift,,3,8,,8,75,leg,,,
+Upper & reactive,Wed,,Dead bug,,3,8-10,BW,8,45,side,,,
+Speed & strength,Fri,,A-skip,,3,20m,BW,,60,,"Drill: tall posture, quick feet",,
+Speed & strength,Fri,,Flying sprint,1-4,4,20m,BW,,180,,"20 m build-up, then flat out",,
+Speed & strength,Fri,,Flying sprint,5-8,5,30m,BW,,180,,"20 m build-up, then flat out",,
+Speed & strength,Fri,,Broad jump,,4,3,BW,,90,,Full rest; every rep fast,,
+Speed & strength,Fri,,Trap-bar deadlift,1-4,3,5,,8,180,,,5,
+Speed & strength,Fri,,Trap-bar deadlift,5-8,4,3-4,,8,180,,,5,
+Speed & strength,Fri,,Bulgarian split squat,,3,6-8,,8,90,leg,Dumbbell weight is per hand,2,
+Speed & strength,Fri,,Standing calf raise,,3,10-12,,8,60,,,,

@@ -278,3 +278,20 @@ body.has-timer .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-botto
   .set-row { grid-template-columns: 56px minmax(0, 150px) minmax(0, 150px) 76px 56px; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; animation: none !important; } }
+
+/* ---------- schedule ---------- */
+.day-pick { font: inherit; font-size: 14px; font-weight: 600; color: var(--accent-text); border: 0; padding: 0 16px 0 0; width: auto; max-width: 100%;
+  -webkit-appearance: none; appearance: none; cursor: pointer;
+  background: no-repeat right center / 10px url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 6'%3E%3Cpath d='M1 1l4 4 4-4' fill='none' stroke='%23c9420a' stroke-width='1.6'/%3E%3C/svg%3E"); }
+.sched-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; border-top: 1px solid var(--line); margin-top: 8px; font-weight: 600; }
+.sched-row .badge { margin-left: 6px; }
+.day-select { height: 44px; border-radius: 10px; border: 1px solid var(--line); background: var(--surface-2); padding: 0 10px; font-size: 16px; flex: none; }
+
+/* ---------- templates ---------- */
+.tpl { border-top: 1px solid var(--line); padding: 12px 0; }
+.tpl:first-child { border-top: 0; }
+.tpl-head { display: flex; flex-direction: column; gap: 2px; font-size: 14px; }
+.tpl-head strong { font-size: 16px; }
+.tpl-head span { color: var(--muted); }
+.tpl-days { display: flex; gap: 8px; margin-top: 8px; }
+.tpl-days .btn { flex: 1; }

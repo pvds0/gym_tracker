@@ -4,8 +4,8 @@ import { readFileSync } from "node:fs";
 import { parseCSV, parseProgram, parseWeeks, parseRepToken } from "../js/csv.js";
 import { buildSession, weekOf, sessionDate, targetText, isoDay } from "../js/program.js";
 
-const example = readFileSync(new URL("../examples/hybrid-plan.csv", import.meta.url), "utf8");
-const template = readFileSync(new URL("../templates/program-template.csv", import.meta.url), "utf8");
+const example = readFileSync(new URL("./fixtures/sample-program.csv", import.meta.url), "utf8");
+const template = readFileSync(new URL("../templates/blank.csv", import.meta.url), "utf8");
 
 test("CSV parser handles quotes, commas in quotes, CRLF", () => {
   const rows = parseCSV('a,"b,c","d ""q"""\r\n1,2,3\r\n');
@@ -31,7 +31,7 @@ test("weeks and reps tokens", () => {
 test("example plan parses into 4 sessions, 12 weeks, phases and deloads", () => {
   const { program, errors } = parseProgram(example);
   assert.deepEqual(errors, []);
-  assert.equal(program.name, "Hybrid plan");
+  assert.equal(program.name, "Sample program");
   assert.equal(program.start, "2026-11-16");
   assert.deepEqual([program.firstWeek, program.lastWeek], [1, 12]);
   assert.deepEqual(program.deload, [7, 12]);
@@ -89,4 +89,20 @@ test("repeating program: no Weeks column", () => {
   const { program } = parseProgram("Session,Day,Exercise,Sets,Reps\nPush,Mon,Bench,3,5\n");
   assert.equal(program.lastWeek, null);
   assert.equal(buildSession(program, "push", 42).exercises.length, 1);
+});
+
+import { sessionDay } from "../js/program.js";
+
+test("schedule: weekly day overrides the CSV, a one-week move overrides both", () => {
+  const { program } = parseProgram(example);
+  const c = program.sessions.find(s => s.name.startsWith("Gym C"));
+  assert.equal(isoDay(sessionDate(program, 3, c)), "2026-12-03"); // CSV: Thu
+  program.days = { [c.id]: 5 };                                      // every week on Friday
+  assert.equal(isoDay(sessionDate(program, 3, c)), "2026-12-04");
+  program.moves = { [`3|${c.id}`]: 0 };                               // this week only: Sunday
+  assert.equal(isoDay(sessionDate(program, 3, c)), "2026-12-06");
+  assert.equal(isoDay(sessionDate(program, 4, c)), "2026-12-11");     // next week back to Friday
+  program.days = { [c.id]: null }; program.moves = {};
+  assert.equal(sessionDay(program, 3, c), null);
+  assert.equal(sessionDate(program, 3, c), null);
 });

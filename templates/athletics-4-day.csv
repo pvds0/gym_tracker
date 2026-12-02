@@ -1,0 +1,38 @@
+# program: Athletics · 4 days
+# phase: 1 | Foundation | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Foundation
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Power
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Speed & plyos,Mon,,A-skip,,3,20m,BW,,60,,"Drill: tall posture, quick feet",,
+Speed & plyos,Mon,,Acceleration sprint,1-4,5,20m,BW,,120,,From a 3-point start,,
+Speed & plyos,Mon,,Acceleration sprint,5-8,6,20m,BW,,120,,From a 3-point start,,
+Speed & plyos,Mon,,Pogo hops,1-4,3,15,BW,,60,,"Stiff ankles, quick contacts",,
+Speed & plyos,Mon,,Pogo hops,5-8,3,20,BW,,60,,"Stiff ankles, quick contacts",,
+Speed & plyos,Mon,,Box jump,1-4,4,3,BW,,90,,"Step down, don't jump down",,
+Speed & plyos,Mon,,Box jump,5-8,5,3,BW,,90,,"Step down, don't jump down",,
+Speed & plyos,Mon,,Copenhagen plank,,3,20-30s,BW,8,60,side,,,
+Lower strength,Tue,,Back squat,1-4,4,5-6,,8,180,,,,
+Lower strength,Tue,,Back squat,5-8,4,3-5,,8,180,,,,
+Lower strength,Tue,,Romanian deadlift,,3,6-8,,8,150,,,,
+Lower strength,Tue,,Nordic curl,,3,4-6,BW,8,120,,Lower as slowly as you can,,
+Lower strength,Tue,,Single-leg calf raise,,3,10-12,,8,60,leg,,,
+Lower strength,Tue,,Plank,,3,45s,BW,8,60,,,,
+Jumps & power,Thu,,Broad jump,,4,3,BW,,90,,Full rest; every rep fast,,
+Jumps & power,Thu,,Lateral bound,1-4,3,4,BW,,90,side,Stick each landing for 2 s,,
+Jumps & power,Thu,,Lateral bound,5-8,3,5,BW,,90,side,Stick each landing for 2 s,,
+Jumps & power,Thu,,Depth jump,1-4,3,4,BW,,120,,Low box; minimal ground contact,,
+Jumps & power,Thu,,Depth jump,5-8,4,4,BW,,120,,Low box; minimal ground contact,,
+Jumps & power,Thu,,Hang power clean,1-4,4,3,,7,150,,"Fast and crisp, not heavy",,
+Jumps & power,Thu,,Hang power clean,5-8,5,2-3,,7,150,,"Fast and crisp, not heavy",,
+Jumps & power,Thu,,Bulgarian split squat,,3,6-8,,8,90,leg,Dumbbell weight is per hand,2,
+Upper & core,Fri,,Medicine ball chest pass,,4,5,,,60,,Full rest; every rep fast,,
+Upper & core,Fri,,Bench press,1-4,3,6-8,,8,150,,,,
+Upper & core,Fri,,Bench press,5-8,4,4-6,,8,150,,,,
+Upper & core,Fri,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper & core,Fri,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper & core,Fri,,Dumbbell row,,3,8-10,,8,90,arm,,,
+Upper & core,Fri,,Pallof press,,3,10-12,,8,45,side,,,
+Upper & core,Fri,,Hanging leg raise,,3,8-12,BW,8,60,,,,

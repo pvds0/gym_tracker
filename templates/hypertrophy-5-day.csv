@@ -1,0 +1,47 @@
+# program: Hypertrophy · 5 days
+# phase: 1 | Volume | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Volume
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Intensity
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Upper,Mon,,Bench press,1-4,3,6-8,,8,150,,,,
+Upper,Mon,,Bench press,5-8,4,5-7,,8,150,,,,
+Upper,Mon,,Barbell row,1-4,3,6-8,,8,120,,,,
+Upper,Mon,,Barbell row,5-8,4,5-7,,8,120,,,,
+Upper,Mon,,Overhead press,,3,8-10,,8,120,,,,
+Upper,Mon,,Lat pulldown,,3,10-12,,8,90,,,,
+Upper,Mon,A,Dumbbell curl,,3,10-12,,9,60,hand,,,
+Upper,Mon,A,Cable triceps pushdown,,3,10-12,,9,60,,,,
+Lower,Tue,,Back squat,1-4,3,6-8,,8,180,,,,
+Lower,Tue,,Back squat,5-8,4,5-7,,8,180,,,,
+Lower,Tue,,Romanian deadlift,1-4,3,8-10,,8,120,,,,
+Lower,Tue,,Romanian deadlift,5-8,4,6-8,,8,120,,,,
+Lower,Tue,,Leg press,,3,10-12,,8,120,,,,
+Lower,Tue,,Seated leg curl,,3,10-12,,8,75,,,,
+Lower,Tue,,Standing calf raise,,3,10-15,,9,60,,Pause at the bottom,,
+Push,Wed,,Incline bench press,1-4,3,8-10,,8,150,,,,
+Push,Wed,,Incline bench press,5-8,4,6-8,,8,150,,,,
+Push,Wed,,Seated dumbbell shoulder press,,3,10-12,,8,90,hand,,,
+Push,Wed,,Cable fly,,3,12-15,,9,60,,,,
+Push,Wed,A,Lateral raise,,3,12-15,,9,60,hand,,,
+Push,Wed,A,"Overhead triceps extension, cable",,3,10-12,,9,60,,,,
+Push,Wed,,Dips,,3,8-12,BW,8,90,,,,
+Pull,Fri,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Pull,Fri,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Pull,Fri,,Chest-supported row,1-4,3,10-12,,8,90,,,,
+Pull,Fri,,Chest-supported row,5-8,4,8-10,,8,90,,,,
+Pull,Fri,,Single-arm cable row,,3,10-12,,8,90,arm,,,
+Pull,Fri,A,Face pull,,3,15-20,,9,60,,,,
+Pull,Fri,A,Rear-delt fly,,3,15-20,,9,60,hand,,,
+Pull,Fri,,Incline dumbbell curl,,3,10-12,,9,60,hand,,,
+Pull,Fri,,Hammer curl,,3,10-12,,9,60,hand,,,
+Legs,Sat,,Front squat,1-4,3,8-10,,8,150,,,,
+Legs,Sat,,Front squat,5-8,4,6-8,,8,150,,,,
+Legs,Sat,,Hip thrust,,3,8-12,,8,120,,,,
+Legs,Sat,A,Leg extension,,3,12-15,,8,75,,,,
+Legs,Sat,A,Seated leg curl,,3,10-12,,8,75,,,,
+Legs,Sat,,Walking lunge,,3,10-12,,8,75,leg,,,
+Legs,Sat,,Standing calf raise,,3,10-15,,9,60,,Pause at the bottom,,
+Legs,Sat,,Cable crunch,,3,12-15,,8,60,,,,

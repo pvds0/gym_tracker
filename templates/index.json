@@ -1,0 +1,131 @@
+{
+  "types": {
+    "Hypertrophy": "Muscle size: moderate weights, 6-15 reps, plenty of sets.",
+    "Powerlifting": "Get stronger at squat, bench and deadlift with AMRAP top sets.",
+    "Powerbuilding": "Heavy main lifts first, then bodybuilding work.",
+    "Athletics": "Speed and power: sprints, jumps, Olympic-lift variations and strength.",
+    "Hybrid": "Strength for people who also run. Gym days only; runs on the other days.",
+    "PPL": "Push / pull / legs split."
+  },
+  "templates": [
+    {
+      "file": "hypertrophy-3-day.csv",
+      "type": "Hypertrophy",
+      "days": 3,
+      "name": "Hypertrophy \u00b7 3 days",
+      "summary": "Full body three times a week (A/B/C)."
+    },
+    {
+      "file": "hypertrophy-4-day.csv",
+      "type": "Hypertrophy",
+      "days": 4,
+      "name": "Hypertrophy \u00b7 4 days",
+      "summary": "Upper / lower, twice each per week."
+    },
+    {
+      "file": "hypertrophy-5-day.csv",
+      "type": "Hypertrophy",
+      "days": 5,
+      "name": "Hypertrophy \u00b7 5 days",
+      "summary": "Upper / lower, then push / pull / legs."
+    },
+    {
+      "file": "powerlifting-3-day.csv",
+      "type": "Powerlifting",
+      "days": 3,
+      "name": "Powerlifting \u00b7 3 days",
+      "summary": "Squat, bench and deadlift with AMRAP top sets; bench twice."
+    },
+    {
+      "file": "powerlifting-4-day.csv",
+      "type": "Powerlifting",
+      "days": 4,
+      "name": "Powerlifting \u00b7 4 days",
+      "summary": "One day per lift plus a bench volume day."
+    },
+    {
+      "file": "powerlifting-5-day.csv",
+      "type": "Powerlifting",
+      "days": 5,
+      "name": "Powerlifting \u00b7 5 days",
+      "summary": "Each lift twice, with a dedicated accessory day."
+    },
+    {
+      "file": "powerbuilding-3-day.csv",
+      "type": "Powerbuilding",
+      "days": 3,
+      "name": "Powerbuilding \u00b7 3 days",
+      "summary": "Full body: one heavy lift per day, then muscle work."
+    },
+    {
+      "file": "powerbuilding-4-day.csv",
+      "type": "Powerbuilding",
+      "days": 4,
+      "name": "Powerbuilding \u00b7 4 days",
+      "summary": "Heavy upper / lower early in the week, volume upper / lower after."
+    },
+    {
+      "file": "powerbuilding-5-day.csv",
+      "type": "Powerbuilding",
+      "days": 5,
+      "name": "Powerbuilding \u00b7 5 days",
+      "summary": "Heavy upper / lower, then push / pull / legs for size."
+    },
+    {
+      "file": "athletics-3-day.csv",
+      "type": "Athletics",
+      "days": 3,
+      "name": "Athletics \u00b7 3 days",
+      "summary": "Jumps, sprints and strength for speed and power."
+    },
+    {
+      "file": "athletics-4-day.csv",
+      "type": "Athletics",
+      "days": 4,
+      "name": "Athletics \u00b7 4 days",
+      "summary": "Speed and plyo days alternated with strength days."
+    },
+    {
+      "file": "athletics-5-day.csv",
+      "type": "Athletics",
+      "days": 5,
+      "name": "Athletics \u00b7 5 days",
+      "summary": "Sprints, jumps, strength and a lighter recovery-strength day."
+    },
+    {
+      "file": "hybrid-3-day.csv",
+      "type": "Hybrid",
+      "days": 3,
+      "name": "Hybrid \u00b7 3 days",
+      "summary": "Strength, single-leg work and plyos that support running."
+    },
+    {
+      "file": "hybrid-4-day.csv",
+      "type": "Hybrid",
+      "days": 4,
+      "name": "Hybrid \u00b7 4 days",
+      "summary": "Two lower and two upper days that fit around running."
+    },
+    {
+      "file": "hybrid-5-day.csv",
+      "type": "Hybrid",
+      "days": 5,
+      "name": "Hybrid \u00b7 5 days",
+      "summary": "Four main gym days plus a short mobility and core day."
+    },
+    {
+      "file": "ppl-3-day.csv",
+      "type": "PPL",
+      "days": 3,
+      "name": "PPL \u00b7 3 days",
+      "summary": "Push, pull, legs: every muscle once a week."
+    },
+    {
+      "file": "ppl-6-day.csv",
+      "type": "PPL",
+      "days": 6,
+      "name": "PPL \u00b7 6 days",
+      "summary": "Push, pull, legs twice a week with A/B variations."
+    }
+  ]
+}

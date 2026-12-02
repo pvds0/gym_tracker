@@ -13,10 +13,24 @@ export function weekOf(program, date = new Date()) {
   return Math.floor((toDayNum(date) - toDayNum(program.start)) / 7) + 1;
 }
 export function weekStartDate(program, week) { return dayNumToDate(toDayNum(program.start) + (week - 1) * 7); }
+/**
+ * Weekday (0 = Sun … 6 = Sat) a session is planned on in a given week, or null.
+ * A session moved in that one week wins, then the user's weekly schedule, then the CSV's Day.
+ */
+export function sessionDay(program, week, session) {
+  const moved = program.moves?.[`${week}|${session.id}`];
+  return moved !== undefined ? moved : usualDay(program, session);
+}
+/** The session's day in a normal week: the user's weekly schedule, else the CSV's Day. */
+export function usualDay(program, session) {
+  const scheduled = program.days?.[session.id];
+  return scheduled !== undefined ? scheduled : session.day ?? null;
+}
 export function sessionDate(program, week, session) {
+  const day = sessionDay(program, week, session);
+  if (day === null) return null;
   const ws = weekStartDate(program, week);
-  if (session.day === null || session.day === undefined) return null;
-  return dayNumToDate(toDayNum(ws) + ((session.day - ws.getDay() + 7) % 7));
+  return dayNumToDate(toDayNum(ws) + ((day - ws.getDay() + 7) % 7));
 }
 export function phaseOf(program, week) { return program.phases.find(p => p.weeks.includes(week)) || null; }
 export const isDeload = (program, week) => program.deload.includes(week);

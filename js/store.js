@@ -22,7 +22,11 @@ export const activeProgram = () => state.programs.find(p => p.id === state.activ
 export function addProgram(program, { replaceId } = {}) {
   if (!program.start) program.start = mondayOf(new Date());
   if (replaceId) {
+    const old = state.programs.find(p => p.id === replaceId);
     program.id = replaceId;
+    // keep the user's schedule when the CSV is updated
+    if (old?.days) program.days = old.days;
+    if (old?.moves) program.moves = old.moves;
     state.programs = state.programs.map(p => (p.id === replaceId ? program : p));
   } else {
     program.id = "p" + Date.now().toString(36);
@@ -41,6 +45,20 @@ export function deleteProgram(id) {
   save();
 }
 export function setStart(id, iso) { const p = state.programs.find(x => x.id === id); if (p) { p.start = iso; save(); } }
+/** Weekly schedule: session sid on weekday `day` (0-6), null = no fixed day, undefined = back to the CSV's Day. */
+export function setSessionDay(pid, sid, day) {
+  const p = state.programs.find(x => x.id === pid); if (!p) return;
+  p.days ||= {};
+  if (day === undefined) delete p.days[sid]; else p.days[sid] = day;
+  save();
+}
+/** Move one session in one week to weekday `day`; undefined = back to its usual day. */
+export function moveSession(pid, week, sid, day) {
+  const p = state.programs.find(x => x.id === pid); if (!p) return;
+  p.moves ||= {};
+  if (day === undefined) delete p.moves[`${week}|${sid}`]; else p.moves[`${week}|${sid}`] = day;
+  save();
+}
 export function setSetting(k, v) { state.settings[k] = v; save(); }
 
 export function getLog(pid, week, sid) { return state.logs[logKey(pid, week, sid)] || null; }

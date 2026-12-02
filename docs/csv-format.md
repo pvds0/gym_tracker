@@ -8,7 +8,7 @@ Lines starting with `#` before the header. All of them are optional.
 
 | Line | Meaning |
 |---|---|
-| `# program: Hybrid plan` | Program name. Uploading a file with a name that's already loaded updates that program and keeps your logs. |
+| `# program: Hypertrophy · 4 days` | Program name. Uploading a file with a name that's already loaded updates that program and keeps your logs. |
 | `# start: 2026-11-16` | The Monday of week 1. Week numbers and dates are counted from it. Without it, Settings asks for a date. |
 | `# phase: 2-7 \| Build \| optional note` | Names a range of weeks. The name and note appear on Today and in sessions. |
 | `# deload: 7, 12` | Easier weeks: every exercise drops its last set, and weights don't go up. |

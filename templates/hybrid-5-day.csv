@@ -1,0 +1,38 @@
+# program: Hybrid · 5 days
+# phase: 1 | Volume | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Volume
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Strength
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Lower strength,Mon,,Back squat,1-4,3,5-6,,8,180,,,,
+Lower strength,Mon,,Back squat,5-8,4,3-5,,8,180,,,,
+Lower strength,Mon,,Romanian deadlift,,3,6-8,,8,150,,,,
+Lower strength,Mon,,Step-up,,3,8-10,,8,75,leg,,,
+Lower strength,Mon,,Single-leg calf raise,,3,10-15,,8,60,leg,,,
+Upper strength,Tue,,Bench press,1-4,3,5-6,,8,150,,,,
+Upper strength,Tue,,Bench press,5-8,4,3-5,,8,150,,,,
+Upper strength,Tue,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper strength,Tue,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper strength,Tue,,Overhead press,,3,6-8,,8,120,,,,
+Upper strength,Tue,,Dumbbell row,,3,8-10,,8,90,arm,,,
+Core & mobility,Wed,,Dead bug,,3,8-10,BW,8,45,side,,,
+Core & mobility,Wed,,Copenhagen plank,,3,20-30s,BW,8,60,side,,,
+Core & mobility,Wed,,Pallof press,,3,10-12,,8,45,side,,,
+Core & mobility,Wed,,Tibialis raise,,3,15-20,,8,45,,,,
+Core & mobility,Wed,,Back extension,,3,12-15,BW,8,60,,,,
+Lower power & single-leg,Fri,,Pogo hops,1-4,3,15,BW,,60,,"Stiff ankles, quick contacts",,
+Lower power & single-leg,Fri,,Pogo hops,5-8,3,20,BW,,60,,"Stiff ankles, quick contacts",,
+Lower power & single-leg,Fri,,Box jump,1-4,3,4,BW,,90,,"Step down, don't jump down",,
+Lower power & single-leg,Fri,,Box jump,5-8,4,3,BW,,90,,"Step down, don't jump down",,
+Lower power & single-leg,Fri,,Trap-bar deadlift,1-4,3,5,,8,180,,,5,
+Lower power & single-leg,Fri,,Trap-bar deadlift,5-8,4,3-4,,8,180,,,5,
+Lower power & single-leg,Fri,,Bulgarian split squat,,3,8-10,,8,90,leg,Dumbbell weight is per hand,2,
+Lower power & single-leg,Fri,,Nordic curl,,3,4-6,BW,8,120,,Lower as slowly as you can,,
+Upper volume,Sat,,Incline dumbbell press,,3,8-12,,8,90,hand,,,
+Upper volume,Sat,,Lat pulldown,,3,8-12,,8,90,,,,
+Upper volume,Sat,,Seated cable row,,3,10-12,,8,90,,,,
+Upper volume,Sat,A,Lateral raise,,3,12-15,,9,60,hand,,,
+Upper volume,Sat,A,Face pull,,3,15-20,,9,60,,,,
+Upper volume,Sat,,Hammer curl,,3,10-12,,9,60,hand,,,

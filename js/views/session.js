@@ -1,6 +1,6 @@
 import { h, icon, fmtDate, fmtSecs, toast } from "../dom.js";
-import { buildSession, sessionDate, targetText, phaseOf } from "../program.js";
-import { activeProgram, getState, getLog, updateSet, finishSession, resetSession } from "../store.js";
+import { buildSession, sessionDate, usualDay, weekStartDate, targetText, phaseOf } from "../program.js";
+import { activeProgram, getState, getLog, updateSet, finishSession, resetSession, moveSession } from "../store.js";
 import { exerciseHistory, summarizeSets, logKey, fmtKg, suggestProgression, suggestReps, sessionDuration, fmtDuration } from "../stats.js";
 import { startRest, primeAudio } from "../timer.js";
 import { deloadBanner } from "./common.js";
@@ -31,10 +31,28 @@ export function renderSession(root, ctx, week, sid) {
       h("a.icon-btn", { href: "#/today", "aria-label": "Back" }, icon("back")),
       h("div.session-title",
         h("h1", built.session.name),
-        h("div.sub", [`Week ${week}`, phase?.name, date ? fmtDate(date) : null].filter(Boolean).join(" · ")))),
+        h("div.sub", [`Week ${week}`, phase?.name].filter(Boolean).join(" · "), " · ", dayPicker()))),
     h("div.progress", h("div.progress-bar", progressFill), progressText, clock),
     built.deload ? deloadBanner() : null,
     phase?.note ? h("div.phase-note", phase.note) : null);
+
+  /** Move this session within this week only; the weekly schedule is in Settings. */
+  function dayPicker() {
+    const usual = usualDay(program, built.session);
+    const ws = weekStartDate(program, week);
+    const days = Array.from({ length: 7 }, (_, i) => { const d = new Date(ws); d.setDate(d.getDate() + i); return d; });
+    const sel = h("select.day-pick", { "aria-label": "Planned day this week" },
+      date ? null : h("option", { value: "", selected: true }, "No day planned"),
+      days.map(d => h("option", { value: d.getDay(), selected: date && d.getDay() === date.getDay() },
+        fmtDate(d) + (d.getDay() === usual && date?.getDay() !== usual ? " (usual day)" : ""))));
+    sel.addEventListener("change", () => {
+      const day = Number(sel.value);
+      moveSession(pid, week, sid, day === usual ? undefined : day);
+      toast(day === usual ? "Back on its usual day" : `Moved to ${sel.selectedOptions[0].textContent} this week`);
+      ctx.rerender();
+    });
+    return sel;
+  }
 
   // ---------- exercises ----------
   const allRows = []; // every set row: progress, copy-down and "next up"

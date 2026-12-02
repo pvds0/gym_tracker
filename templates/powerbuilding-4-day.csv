@@ -1,0 +1,36 @@
+# program: Powerbuilding · 4 days
+# phase: 1 | Volume | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Volume
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Strength
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Upper strength,Mon,,Bench press,1-4,,"5,5,5,5+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Upper strength,Mon,,Bench press,5-8,,"3,3,3,3+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Upper strength,Mon,,Barbell row,1-4,,"5,5,5,5+",,8,150,,,,
+Upper strength,Mon,,Barbell row,5-8,,"3,3,3,3+",,8,150,,,,
+Upper strength,Mon,,Overhead press,,3,6-8,,8,150,,,,
+Upper strength,Mon,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper strength,Mon,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Upper strength,Mon,,Cable triceps pushdown,,3,10-12,,9,60,,,,
+Lower strength,Tue,,Back squat,1-4,,"5,5,5,5+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Lower strength,Tue,,Back squat,5-8,,"3,3,3,3+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Lower strength,Tue,,Romanian deadlift,,3,6-8,,8,150,,,,
+Lower strength,Tue,,Walking lunge,,3,8-10,,8,90,leg,,,
+Lower strength,Tue,,Standing calf raise,,3,10-15,,9,60,,Pause at the bottom,,
+Lower strength,Tue,,Plank,,3,45s,BW,8,60,,,,
+Upper volume,Thu,,Incline dumbbell press,,4,8-12,,8,90,hand,,,
+Upper volume,Thu,,Lat pulldown,,4,10-12,,8,90,,,,
+Upper volume,Thu,,Seated dumbbell shoulder press,,3,10-12,,8,90,hand,,,
+Upper volume,Thu,,Seated cable row,,3,10-12,,8,90,,,,
+Upper volume,Thu,A,Lateral raise,,3,12-15,,9,60,hand,,,
+Upper volume,Thu,A,"Overhead triceps extension, cable",,3,10-12,,9,60,,,,
+Upper volume,Thu,,Dumbbell curl,,3,10-12,,9,60,hand,,,
+Lower volume,Fri,,Deadlift,1-4,,"5,5,5+",,8,210,,Last set AMRAP: stop 1-2 reps short of failure,5,
+Lower volume,Fri,,Deadlift,5-8,,"3,3,3+",,8,210,,Last set AMRAP: stop 1-2 reps short of failure,5,
+Lower volume,Fri,,Leg press,,3,10-12,,8,120,,,,
+Lower volume,Fri,A,Leg extension,,3,12-15,,8,75,,,,
+Lower volume,Fri,A,Seated leg curl,,3,10-12,,8,75,,,,
+Lower volume,Fri,,Hip thrust,,3,10-12,,8,90,,,,
+Lower volume,Fri,,Cable crunch,,3,12-15,,8,60,,,,

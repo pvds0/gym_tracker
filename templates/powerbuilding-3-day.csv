@@ -1,0 +1,31 @@
+# program: Powerbuilding · 3 days
+# phase: 1 | Volume | Week 1: pick weights that feel like RPE 7. From then on the app adds reps and weight for you.
+# phase: 2-3 | Volume
+# phase: 4 | Easier week | One set less on everything. Recover.
+# phase: 5-7 | Strength
+# phase: 8 | Easier week | One set less on everything. Recover.
+# deload: 4, 8
+Session,Day,Group,Exercise,Weeks,Sets,Reps,Kg,RPE,Rest,Per,Notes,Step,Neg
+Squat day,Mon,,Back squat,1-4,,"5,5,5,5+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Squat day,Mon,,Back squat,5-8,,"3,3,3,3+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Squat day,Mon,,Incline dumbbell press,,3,8-12,,8,90,hand,,,
+Squat day,Mon,,Chest-supported row,,3,10-12,,8,90,,,,
+Squat day,Mon,A,Seated leg curl,,3,10-12,,8,75,,,,
+Squat day,Mon,A,Lateral raise,,3,12-15,,9,60,hand,,,
+Squat day,Mon,,Cable crunch,,3,12-15,,8,60,,,,
+Bench day,Wed,,Bench press,1-4,,"5,5,5,5+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Bench day,Wed,,Bench press,5-8,,"3,3,3,3+",,8,180,,Last set AMRAP: stop 1-2 reps short of failure,,
+Bench day,Wed,,Romanian deadlift,,3,8-10,,8,120,,,,
+Bench day,Wed,,Lat pulldown,,3,10-12,,8,90,,,,
+Bench day,Wed,A,Cable triceps pushdown,,3,10-12,,9,60,,,,
+Bench day,Wed,A,Dumbbell curl,,3,10-12,,9,60,hand,,,
+Bench day,Wed,,Standing calf raise,,3,10-15,,9,60,,Pause at the bottom,,
+Deadlift day,Fri,,Deadlift,1-4,,"5,5,5+",,8,210,,Last set AMRAP: stop 1-2 reps short of failure,5,
+Deadlift day,Fri,,Deadlift,5-8,,"3,3,3+",,8,210,,Last set AMRAP: stop 1-2 reps short of failure,5,
+Deadlift day,Fri,,Overhead press,1-4,3,8-10,,8,150,,,,
+Deadlift day,Fri,,Overhead press,5-8,3,6-8,,8,150,,,,
+Deadlift day,Fri,,Leg press,,3,10-12,,8,120,,,,
+Deadlift day,Fri,,Pull-ups,1-4,4,4-8,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Deadlift day,Fri,,Pull-ups,5-8,4,3-6,BW,8,120,,Use an assisted machine or band if you can't do 4 yet,,
+Deadlift day,Fri,A,Face pull,,3,15-20,,9,60,,,,
+Deadlift day,Fri,A,Hammer curl,,3,10-12,,9,60,hand,,,

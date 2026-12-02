@@ -1,15 +1,19 @@
 import { h, icon, fmtDate, toast } from "../dom.js";
 import { APP_VERSION } from "../version.js";
+import { usualDay } from "../program.js";
 import { parseProgram } from "../csv.js";
-import { getState, activeProgram, addProgram, setActive, deleteProgram, setStart, setSetting, exportJSON, importJSON, resetAll } from "../store.js";
+import { getState, activeProgram, addProgram, setActive, deleteProgram, setStart, setSetting, setSessionDay, exportJSON, importJSON, resetAll } from "../store.js";
 
 export function renderSettings(root, ctx, query) {
   const state = getState();
   const program = activeProgram();
   const report = h("div.report");
 
-  async function loadText(text, fileName) {
-    const { program: p, errors, warnings } = parseProgram(text, fileName);
+  async function loadText(text, fileName, { fromTemplate = false } = {}) {
+    const parsed = parseProgram(text, fileName);
+    const { program: p, errors } = parsed;
+    // templates have no start date on purpose: they start this week
+    const warnings = fromTemplate ? parsed.warnings.filter(w => w.column !== "#start") : parsed.warnings;
     report.replaceChildren();
     if (errors.length) {
       report.append(h("div.banner.error", h("strong", `Couldn't load ${fileName || "the file"}.`), ` Fix ${errors.length === 1 ? "this" : "these"} and upload again:`),
@@ -23,15 +27,17 @@ export function renderSettings(root, ctx, query) {
       else p.name += " (new)";
     }
     addProgram(p, { replaceId });
+    if (fromTemplate) { toast(`Loaded "${p.name}". Week 1 starts ${fmtDate(p.start, { weekday: "short", day: "numeric", month: "short" })}.`); location.hash = "#/today"; return; }
     toast(`Loaded "${p.name}"${warnings.length ? ` · ${warnings.length} note${warnings.length > 1 ? "s" : ""}` : ""}`);
     if (warnings.length) {
       ctx.rerender();
       document.querySelector(".report")?.append(h("div.banner.info", h("strong", "Loaded, with notes:")), h("ul.issues", warnings.map(w => h("li", h("b", `Row ${w.line}${w.column ? ` · ${w.column}` : ""}: `), w.message))));
     } else location.hash = "#/today";
   }
-  async function loadExample() {
-    try { const r = await fetch("examples/hybrid-plan.csv"); if (!r.ok) throw 0; await loadText(await r.text(), "hybrid-plan.csv"); }
-    catch { toast("Couldn't load the example (are you offline?)"); }
+  async function loadTemplate(t) {
+    if (program && !confirm(`Start "${t.name}"? It becomes your active program. "${program.name}" and its logs stay under Other programs.`)) return;
+    try { const r = await fetch(`templates/${t.file}`); if (!r.ok) throw 0; await loadText(await r.text(), t.file, { fromTemplate: true }); }
+    catch { toast("Couldn't load the template (are you offline?)"); }
   }
 
   const file = h("input", { type: "file", accept: ".csv,text/csv", hidden: true, onchange: async e => { const f = e.target.files[0]; if (f) await loadText(await f.text(), f.name); e.target.value = ""; } });
@@ -51,6 +57,7 @@ export function renderSettings(root, ctx, query) {
       h("label.field", h("span", "Week 1 starts on"),
         h("input", { type: "date", value: program.start, onchange: e => { if (e.target.value) { setStart(program.id, e.target.value); toast("Start date saved"); } } })),
       h("p.fine", "Week numbers and dates are counted from this date.")));
+    root.append(scheduleCard(program));
   }
   const others = state.programs.filter(p => p.id !== state.activeId);
   if (others.length) {
@@ -60,12 +67,14 @@ export function renderSettings(root, ctx, query) {
       h("button.btn.small.danger", { type: "button", onclick: () => { if (confirm(`Delete "${p.name}" and all its logs?`)) { deleteProgram(p.id); ctx.rerender(); } } }, "Delete")))));
   }
 
+  const templates = templateCard(loadTemplate);
+  root.append(templates);
+
   root.append(h("section.card",
-    h("h3.card-title", program ? "Load or update a program" : "Load a program"),
-    h("p.card-sub", "Upload a CSV in the Gymboard format. Uploading a file with the same program name updates it and keeps your logs."),
+    h("h3.card-title", "Your own program"),
+    h("p.card-sub", "Upload a CSV in the Gymboard format. Uploading a file with the same program name updates it and keeps your logs. A template's CSV is a good starting point."),
     h("button.btn.primary.block", { type: "button", onclick: () => file.click() }, icon("upload", 18), " Upload CSV"),
-    h("button.btn.block", { type: "button", onclick: loadExample }, "Load example plan (Hybrid plan)"),
-    h("a.btn.link", { href: "templates/program-template.csv", download: "program-template.csv" }, icon("download", 16), " Download blank template"),
+    h("a.btn.link", { href: "templates/blank.csv", download: "gymboard-blank.csv" }, icon("download", 16), " Download blank CSV"),
     file, report));
 
   root.append(h("section.card",
@@ -88,9 +97,46 @@ export function renderSettings(root, ctx, query) {
 
   root.append(h("p.fine.center", `Gymboard version ${APP_VERSION} · data stays on this device`));
 
-  if (query.get("example") && !program) loadExample();
+  if (query.get("templates")) requestAnimationFrame(() => templates.scrollIntoView({ block: "start" }));
 
   function toggle(label, key) {
     return h("label.switch", h("span", label), h("input", { type: "checkbox", checked: !!state.settings[key], onchange: e => setSetting(key, e.target.checked) }), h("i"));
   }
+}
+
+const WEEKDAYS = [[1, "Monday"], [2, "Tuesday"], [3, "Wednesday"], [4, "Thursday"], [5, "Friday"], [6, "Saturday"], [0, "Sunday"]];
+
+/** Weekly schedule: which weekday each session is on. A single week can be changed inside the session. */
+function scheduleCard(program) {
+  const rows = program.sessions.map(s => {
+    const current = usualDay(program, s);
+    const sel = h("select.day-select", { "aria-label": `Day for ${s.name}` },
+      WEEKDAYS.map(([v, label]) => h("option", { value: v, selected: current === v }, label)),
+      h("option", { value: "none", selected: current === null }, "No fixed day"));
+    sel.addEventListener("change", () => {
+      const v = sel.value === "none" ? null : Number(sel.value);
+      setSessionDay(program.id, s.id, v === s.day ? undefined : v);
+      toast(`${s.name}: ${v === null ? "no fixed day" : sel.selectedOptions[0].textContent}`);
+    });
+    return h("label.sched-row", h("span", s.name, s.optional ? h("span.badge", "Optional") : null), sel);
+  });
+  return h("section.card",
+    h("h3.card-title", "Schedule"),
+    h("p.card-sub", "The day you do each session, every week. To move one session in a single week, change its date inside the session."),
+    rows);
+}
+
+/** Ready-made 8-week programs from templates/index.json, grouped by type. */
+function templateCard(onPick) {
+  const body = h("div.tpl-list", h("p.fine", "Loading templates…"));
+  fetch("templates/index.json").then(r => r.json()).then(({ types, templates }) => {
+    body.replaceChildren(...Object.entries(types).map(([type, desc]) => h("div.tpl",
+      h("div.tpl-head", h("strong", type), h("span", desc)),
+      h("div.tpl-days", templates.filter(t => t.type === type).map(t =>
+        h("button.btn.small", { type: "button", title: t.summary, onclick: () => onPick(t) }, `${t.days} days`))))));
+  }).catch(() => body.replaceChildren(h("p.fine", "Templates aren't available offline until you've opened this page once online.")));
+  return h("section.card", { id: "templates" },
+    h("h3.card-title", "Start from a template"),
+    h("p.card-sub", "8-week programs: three build weeks, an easier week, three heavier weeks, an easier week. Enter your weights in week 1; the app takes it from there. Change the days under Schedule."),
+    body);
 }
