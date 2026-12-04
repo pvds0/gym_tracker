@@ -84,11 +84,20 @@ export function resetSession(pid, week, sid) { delete state.logs[logKey(pid, wee
 
 export function setTimer(t) { state.timer = t; save(); }
 
-export function exportJSON() { return JSON.stringify({ ...state, timer: null, exportedAt: new Date().toISOString() }, null, 1); }
+/** Backup file contents; marks now as the last backup. */
+export function exportJSON() {
+  state.lastBackupAt = new Date().toISOString();
+  delete state.backupSnoozeUntil;
+  save();
+  return JSON.stringify({ ...state, timer: null, exportedAt: state.lastBackupAt }, null, 1);
+}
+export function snoozeBackup(days) { state.backupSnoozeUntil = new Date(Date.now() + days * 864e5).toISOString(); save(); }
 export function importJSON(text) {
   const s = JSON.parse(text);
   if (!s || s.version !== 1 || !Array.isArray(s.programs) || typeof s.logs !== "object") throw new Error("This isn't a Gymboard backup file.");
-  state = { ...fresh(), ...s, timer: null };
+  // a restored backup counts as backed up at the moment it was made
+  state = { ...fresh(), ...s, timer: null, lastBackupAt: s.exportedAt || s.lastBackupAt || null };
+  delete state.backupSnoozeUntil;
   save();
 }
 export function resetAll() { state = fresh(); save(); }

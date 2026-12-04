@@ -6,6 +6,8 @@ import { renderExercise } from "./views/exercise.js";
 import { renderProgress } from "./views/progress.js";
 import { renderSettings } from "./views/settings.js";
 import { initTimer } from "./timer.js";
+import { keepStoragePermanent } from "./backup.js";
+import { getState } from "./store.js";
 
 const app = document.getElementById("app");
 // views append optional parts as `cond ? el : null`; skip the nulls
@@ -53,6 +55,7 @@ document.querySelectorAll(".tabbar a").forEach(a => a.prepend(icon(a.dataset.tab
 window.addEventListener("hashchange", render);
 initTimer();
 render();
+if (getState().programs.length) keepStoragePermanent();
 
 // --- updates: check whenever the app comes to the foreground; reload once a new version takes over ---
 if ("serviceWorker" in navigator && location.protocol !== "file:") {

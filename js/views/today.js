@@ -1,9 +1,11 @@
-import { h, fmtDate } from "../dom.js";
+import { h, fmtDate, toast } from "../dom.js";
 import { weekOf, toDayNum } from "../program.js";
-import { activeProgram } from "../store.js";
+import { activeProgram, getState, snoozeBackup } from "../store.js";
+import { backupDue } from "../stats.js";
+import { downloadBackup } from "../backup.js";
 import { weekSessions, sessionRow, weekLabel, deloadBanner, emptyProgram } from "./common.js";
 
-export function renderToday(root) {
+export function renderToday(root, ctx) {
   const program = activeProgram();
   if (!program) { root.append(emptyProgram()); return; }
   const now = new Date();
@@ -39,6 +41,16 @@ export function renderToday(root) {
       h("span.btn.primary.block", pick.status === "partial" ? "Continue session" : "Start session")));
   } else if (list.length) {
     root.append(h("div.hero-card.done", h("span.eyebrow", "This week"), h("h2", "All sessions done"), h("div.hero-meta", "Rest up. Next week opens on Monday.")));
+  }
+
+  const due = backupDue(getState());
+  if (due) {
+    root.append(h("section.backup-nudge",
+      h("div", h("strong", due.never ? "You haven't made a backup yet" : `Last backup ${due.days} days ago`),
+        h("p", "Your logs only live on this device. Save a copy to Files in one tap.")),
+      h("div.backup-actions",
+        h("button.btn.primary.small", { type: "button", onclick: () => { downloadBackup(); toast("Backup saved"); ctx.rerender(); } }, "Download backup"),
+        h("button.btn.small", { type: "button", onclick: () => { snoozeBackup(3); ctx.rerender(); } }, "Later"))));
   }
 
   root.append(h("h3.section-title", "This week"), h("div.list", list.map(x => sessionRow(program, week, x))));

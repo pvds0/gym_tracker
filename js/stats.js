@@ -233,3 +233,22 @@ export function fmtDuration(min) {
   const m = Math.round(min);
   return m < 60 ? `${m} min` : `${Math.floor(m / 60)} h ${String(m % 60).padStart(2, "0")} min`;
 }
+
+/**
+ * Should Today remind you to download a backup?
+ * Yes when something was logged since the last backup and that backup is over 14 days old
+ * (never backed up: once the first logged set is over 7 days old), unless snoozed.
+ * Returns { never, days } or null.
+ */
+export function backupDue(state, now = Date.now()) {
+  if (state.backupSnoozeUntil && now < Date.parse(state.backupSnoozeUntil)) return null;
+  const last = state.lastBackupAt ? Date.parse(state.lastBackupAt) : 0;
+  const ticks = Object.values(state.logs || {}).flatMap(l => Object.values(l.sets || {}).flat())
+    .filter(x => x && x.done && x.at).map(x => Date.parse(x.at));
+  const unsaved = ticks.filter(t => t > last);
+  if (!unsaved.length) return null;
+  const DAY = 864e5;
+  if (!last) return now - Math.min(...ticks) > 7 * DAY ? { never: true, days: null } : null;
+  const days = Math.floor((now - last) / DAY);
+  return days > 14 ? { never: false, days } : null;
+}

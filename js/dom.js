@@ -44,3 +44,7 @@ export const fmtSecs = s => {
   return s >= 3600 ? `${Math.floor(s / 3600)}:${pad((s % 3600) / 60)}:${pad(s % 60)}` : `${Math.floor(s / 60)}:${pad(s % 60)}`;
 };
 export function toast(msg) { window.dispatchEvent(new CustomEvent("gb:toast", { detail: msg })); }
+/** Vibrate if the device can and the page has had a tap (browsers block it otherwise). */
+export function buzz(pattern) {
+  if (navigator.vibrate && (!navigator.userActivation || navigator.userActivation.hasBeenActive)) navigator.vibrate(pattern);
+}

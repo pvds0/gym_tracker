@@ -1,6 +1,6 @@
 // Rest timer: sticky bar, survives reloads (end time stored), beeps + vibrates at zero.
 import { getState, setTimer } from "./store.js";
-import { fmtSecs } from "./dom.js";
+import { fmtSecs, buzz } from "./dom.js";
 
 let audio = null, tick = null, alerted = false;
 const bar = () => document.getElementById("timer");
@@ -47,7 +47,7 @@ function render() {
     el.classList.toggle("done", left <= 0);
     if (left <= 0 && !alerted) {
       alerted = true; beep();
-      if (getState().settings.vibrate && navigator.vibrate) navigator.vibrate([250, 120, 250]);
+      if (getState().settings.vibrate) buzz([250, 120, 250]);
     }
     if (left <= -20) stop();
   };

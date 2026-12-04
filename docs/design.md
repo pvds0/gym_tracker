@@ -93,6 +93,9 @@ All state is one JSON object in `localStorage` (`gymboard.v1`):
 - **Exercise key:** the lowercased exercise name. History follows the name, so renaming an exercise starts a fresh history.
 - **Updating a program:** uploading a CSV with the same program name replaces the program and keeps its id, so the logs stay attached.
 - **Backup:** the same object, downloaded as a file. Restoring it replaces everything on the device.
+- **Backup tracking:** `lastBackupAt` is set when a backup is downloaded, or, after a restore, to the time the backup was made. `backupSnoozeUntil` is set by "Later".
+- **Backup reminder:** Today shows it when something was logged after the last backup and that backup is more than 14 days old. If you've never made a backup, it shows once your first logged set is more than 7 days old.
+- **Permanent storage:** `navigator.storage.persist()` is requested at startup once a program exists, and again when a program is loaded. Without it, browsers may clear site data under storage pressure. Settings shows the status and can ask again.
 
 ## Architecture
 

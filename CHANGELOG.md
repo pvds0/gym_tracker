@@ -4,8 +4,10 @@ Each version matches `APP_VERSION` in `js/version.js`; Settings shows the versio
 
 ## Planned
 - Import programs from `.xlsx` as well as `.csv`
-- Backup reminder on Today when the last backup is more than two weeks old
-- Ask the browser to keep storage permanently
+
+## 9 · 2026-12-04
+- **Backup reminder:** a card on Today when your last backup is more than two weeks old and you've logged since (or a week after your first log if you've never made one). One tap downloads the backup; "Later" hides it for 3 days. Settings shows the date of your last backup.
+- **Permanent storage:** the app asks the browser to keep its data permanently; Settings shows whether it's granted, with a button to ask again.
 
 ## 8 · 2026-12-04
 - **Rep progression** now waits until every set matches: after 6,4,3 the next session asks for 6,6,6; only after 6,6,6 does it go to 7,7,7. A missing set also holds the reps. The card says "Same reps until every set hits 6".

@@ -104,7 +104,9 @@ To change a program, edit the CSV and upload it again. A file with the same `# p
 
 - Everything is stored in the browser on your device (localStorage). Nothing is sent anywhere.
 - An app added to the home screen keeps its data until you remove the icon or clear Safari's website data.
-- **Settings → Download backup** saves a JSON file. **Restore backup** loads it on another device or after a reset. Download one every few weeks.
+- **Permanent storage:** the app asks the browser to keep its data permanently, so it isn't cleared when the device runs low on space. Settings shows whether that was granted.
+- **Backups:** **Download backup** (in Settings, or on the reminder) saves a JSON file; **Restore backup** loads it on another device or after a reset.
+- **Reminder:** Today reminds you when your last backup is more than two weeks old and you've logged since. "Later" hides it for 3 days.
 
 ## Development
 

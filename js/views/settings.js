@@ -2,7 +2,8 @@ import { h, icon, fmtDate, toast } from "../dom.js";
 import { APP_VERSION } from "../version.js";
 import { usualDay } from "../program.js";
 import { parseProgram } from "../csv.js";
-import { getState, activeProgram, addProgram, setActive, deleteProgram, setStart, setSetting, setSessionDay, exportJSON, importJSON, resetAll } from "../store.js";
+import { getState, activeProgram, addProgram, setActive, deleteProgram, setStart, setSetting, setSessionDay, importJSON, resetAll } from "../store.js";
+import { downloadBackup, keepStoragePermanent, isStoragePermanent } from "../backup.js";
 
 export function renderSettings(root, ctx, query) {
   const state = getState();
@@ -27,6 +28,7 @@ export function renderSettings(root, ctx, query) {
       else p.name += " (new)";
     }
     addProgram(p, { replaceId });
+    keepStoragePermanent();
     if (fromTemplate) { toast(`Loaded "${p.name}". Week 1 starts ${fmtDate(p.start, { weekday: "short", day: "numeric", month: "short" })}.`); location.hash = "#/today"; return; }
     toast(`Loaded "${p.name}"${warnings.length ? ` · ${warnings.length} note${warnings.length > 1 ? "s" : ""}` : ""}`);
     if (warnings.length) {
@@ -82,14 +84,20 @@ export function renderSettings(root, ctx, query) {
     toggle("Beep when rest is over", "sound"),
     toggle("Vibrate", "vibrate")));
 
+  // permanent storage status (filled in async)
+  const storage = h("p.backup-meta");
+  const showStorage = ok => storage.replaceChildren(...(ok === null ? ["Storage: managed by this browser"] : ok
+    ? ["Storage: ", h("strong", "permanent"), " (not cleared when space runs low)"]
+    : ["Storage: ", h("strong", "not permanent"), ". The browser may clear it if space runs low. ",
+       h("button.btn.link.inline", { type: "button", onclick: async () => showStorage(await keepStoragePermanent()) }, "Keep permanently")]));
+  isStoragePermanent().then(showStorage);
+
   root.append(h("section.card",
     h("h3.card-title", "Backup"),
-    h("p.card-sub", "Your logs live only in this browser. Download a backup now and then, or to move to another device."),
-    h("button.btn.block", { type: "button", onclick: () => {
-      const blob = new Blob([exportJSON()], { type: "application/json" });
-      const a = h("a", { href: URL.createObjectURL(blob), download: `gymboard-backup-${new Date().toISOString().slice(0, 10)}.json` });
-      document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(a.href), 2000);
-    } }, icon("download", 18), " Download backup"),
+    h("p.card-sub", "Your logs live only in this browser. Download a backup now and then, or to move to another device. Today reminds you when it's been more than two weeks."),
+    h("p.backup-meta", "Last backup: ", h("strong", state.lastBackupAt ? fmtDate(state.lastBackupAt, { weekday: "short", day: "numeric", month: "short" }) : "never")),
+    storage,
+    h("button.btn.block", { type: "button", onclick: () => { downloadBackup(); toast("Backup saved"); ctx.rerender(); } }, icon("download", 18), " Download backup"),
     h("button.btn.block", { type: "button", onclick: () => restore.click() }, icon("upload", 18), " Restore backup"),
     restore,
     program ? h("button.btn.link.danger", { type: "button", onclick: () => { if (confirm(`Delete "${program.name}" and all its logs?`)) { deleteProgram(program.id); ctx.rerender(); } } }, "Delete active program") : null,

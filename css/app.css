@@ -295,3 +295,12 @@ body.has-timer .toast { bottom: calc(var(--tabbar-h) + env(safe-area-inset-botto
 .tpl-head span { color: var(--muted); }
 .tpl-days { display: flex; gap: 8px; margin-top: 8px; }
 .tpl-days .btn { flex: 1; }
+
+/* ---------- backup ---------- */
+.backup-nudge { margin-top: 14px; background: var(--warn-soft); color: var(--warn-ink); border-radius: var(--radius); padding: 14px; display: flex; flex-direction: column; gap: 10px; }
+.backup-nudge p { margin: 2px 0 0; font-size: 14px; }
+.backup-actions { display: flex; gap: 8px; }
+.backup-actions .btn { flex: 1; }
+.backup-actions .btn:not(.primary) { background: transparent; border-color: currentColor; color: inherit; }
+.backup-meta { font-size: 14px; color: var(--ink-2); margin: 8px 0 0; }
+.btn.link.inline { display: inline; width: auto; min-height: 0; padding: 0; margin: 0; color: var(--accent-text); text-decoration: underline; }

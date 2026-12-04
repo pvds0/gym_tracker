@@ -1,4 +1,4 @@
-import { h, icon, fmtDate, fmtSecs, toast } from "../dom.js";
+import { h, icon, fmtDate, fmtSecs, toast, buzz } from "../dom.js";
 import { buildSession, sessionDate, usualDay, weekStartDate, targetText, phaseOf } from "../program.js";
 import { activeProgram, getState, getLog, updateSet, finishSession, resetSession, moveSession } from "../store.js";
 import { exerciseHistory, summarizeSets, logKey, fmtKg, suggestProgression, suggestReps, sessionDuration, fmtDuration } from "../stats.js";
@@ -151,7 +151,7 @@ export function renderSession(root, ctx, week, sid) {
         updateSet(pid, week, sid, ex.key, i, { ...data({ kg, reps, neg: negInput }), rpe: rpe.value ? Number(rpe.value) : "", done: !wasDone });
         row.classList.toggle("done", !wasDone); subRow?.classList.toggle("done", !wasDone); check.setAttribute("aria-pressed", String(!wasDone));
         if (!wasDone) {
-          if (navigator.vibrate && getState().settings.vibrate) navigator.vibrate(15);
+          if (getState().settings.vibrate) buzz(15);
           const n = nextUp(ex, ei, i);
           if (ex.groupLast) { if (n) startRest(ex.rest, n); }
           else toast(`Next: ${n}`);

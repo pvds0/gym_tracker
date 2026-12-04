@@ -178,3 +178,18 @@ test("session duration: catch-up ticks the next day don't count as gym time", ()
     b: [{ done: true, at: t(27, 9, 29) }] }, finishedAt: t(27, 9, 29) };
   assert.equal(Math.round(sessionDuration(log).minutes), 55);
 });
+
+import { backupDue } from "../js/stats.js";
+
+test("backup reminder: only with unsaved logs; 14 days after a backup, 7 days after the first log if never", () => {
+  const D = 864e5, now = Date.parse("2026-12-20T12:00:00Z");
+  const logAt = daysAgo => ({ sets: { x: [{ done: true, at: new Date(now - daysAgo * D).toISOString() }] } });
+  assert.equal(backupDue({ logs: {} }, now), null);                                   // nothing logged
+  assert.equal(backupDue({ logs: { a: logAt(3) } }, now), null);                       // never, first log 3 days old
+  assert.deepEqual(backupDue({ logs: { a: logAt(8) } }, now), { never: true, days: null });
+  const backedUp = d => new Date(now - d * D).toISOString();
+  assert.equal(backupDue({ lastBackupAt: backedUp(10), logs: { a: logAt(1) } }, now), null);   // backup 10 days old
+  assert.deepEqual(backupDue({ lastBackupAt: backedUp(20), logs: { a: logAt(1) } }, now), { never: false, days: 20 });
+  assert.equal(backupDue({ lastBackupAt: backedUp(20), logs: { a: logAt(25) } }, now), null);  // nothing new since
+  assert.equal(backupDue({ lastBackupAt: backedUp(20), backupSnoozeUntil: new Date(now + D).toISOString(), logs: { a: logAt(1) } }, now), null);
+});
