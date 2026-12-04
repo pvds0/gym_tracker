@@ -1,5 +1,5 @@
 // Offline support: app shell is precached; same-origin GETs are served cache-first and refreshed in the background.
-const VERSION = "gymboard-v7"; // keep in sync with js/version.js
+const VERSION = "gymboard-v8"; // keep in sync with js/version.js
 const SHELL = [
   "./", "index.html", "css/app.css", "manifest.webmanifest",
   "js/app.js", "js/version.js", "js/dom.js", "js/csv.js", "js/program.js", "js/stats.js", "js/store.js", "js/timer.js", "js/charts.js",

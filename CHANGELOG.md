@@ -7,6 +7,9 @@ Each version matches `APP_VERSION` in `js/version.js`; Settings shows the versio
 - Backup reminder on Today when the last backup is more than two weeks old
 - Ask the browser to keep storage permanently
 
+## 8 · 2026-12-04
+- **Rep progression** now waits until every set matches: after 6,4,3 the next session asks for 6,6,6; only after 6,6,6 does it go to 7,7,7. A missing set also holds the reps. The card says "Same reps until every set hits 6".
+
 ## 7 · 2026-12-02
 - **17 program templates:** hypertrophy, powerlifting, powerbuilding, athletics and hybrid (3, 4 or 5 days) and push/pull/legs (3 or 6 days). All are 8-week blocks, and you start one from Settings.
 - **Schedule:** choose the weekday for each session in Settings, or move one session to another day for a single week from its date in the session header.
@@ -27,7 +30,7 @@ Cleanup.
 - Example plan: more pull-up and chin-up sets with fewer reps plus negatives; calf hold + hanging leg raise superset (cable crunch on its own); cable triceps pushdown and hammer curl in its upper-body day.
 
 ## 4 · 2026-12-01
-- **Rep progression:** +1 rep per set within a range, with reps resetting when the weight goes up.
+- **Rep progression:** +1 rep within a range, with reps resetting when the weight goes up.
 - **Copy-down:** editing a set's kg or reps fills in the unticked sets below.
 - Example plan: Copenhagen plank superset on the legs day; shorter rests (2:30 → 2:00, 2:00 → 1:30, 3:00 → 2:30).
 

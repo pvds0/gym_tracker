@@ -90,11 +90,24 @@ test("progression end-to-end on the example plan: bench week 2 all hit -> week 3
 
 import { suggestReps } from "../js/stats.js";
 
-test("reps: +1 per set within the range, capped at the top, bottom if below", () => {
-  const r = suggestReps(entry([S(60, 8), S(60, 9), S(60, 7)], "8-10,8-10,8-10"), t("8-10,8-10,8-10"));
-  assert.deepEqual(r.reps, [9, 10, 8]);
-  assert.equal(r.up, true);
+test("reps: all sets must match before +1 (dips 6,4,3 -> 6,6,6; then 6,6,6 -> 7,7,7)", () => {
+  const dips = suggestReps(entry([S("", 6), S("", 4), S("", 3)], "6-10,6-10,6-10"), t("6-10,6-10,6-10"));
+  assert.deepEqual([dips.reps, dips.up, dips.reason], [[6, 6, 6], false, "Same reps until every set hits 6"]);
+  const even = suggestReps(entry([S("", 6), S("", 6), S("", 6)], "6-10,6-10,6-10"), t("6-10,6-10,6-10"));
+  assert.deepEqual([even.reps, even.up, even.reason], [[7, 7, 7], true, ""]);
+  // uneven above the bottom: everyone matches the best set
+  assert.deepEqual(suggestReps(entry([S(60, 9), S(60, 8), S(60, 8)], "8-10,8-10,8-10"), t("8-10,8-10,8-10")).reps, [9, 9, 9]);
+  // all below the bottom: the bottom
+  assert.deepEqual(suggestReps(entry([S(60, 6), S(60, 5)], "8-10,8-10"), t("8-10,8-10")).reps, [8, 8]);
+  // at the top: stays at the top (the weight rule takes over)
   assert.deepEqual(suggestReps(entry([S(60, 10), S(60, 10)], "8-10,8-10"), t("8-10,8-10")).reps, [10, 10]);
+});
+
+test("reps: a missing set means no +1 (chin-ups 5,5,4 over 4 sets -> 5,5,5,5)", () => {
+  const r = suggestReps(entry([S("", 5), S("", 5), S("", 4)], "3-5,3-5,3-5"), t("3-5,3-5,3-5,3-5"));
+  assert.deepEqual([r.reps, r.up], [[5, 5, 5, 5], false]);
+  const short = suggestReps(entry([S("", 4), S("", 4)], "3-5,3-5,3-5"), t("3-5,3-5,3-5"));
+  assert.deepEqual([short.reps, short.up, short.reason], [[4, 4, 4], false, "Same reps until every set hits 4"]);
 });
 
 test("reps: back to the bottom when the weight goes up; holds in easier weeks and above-target RPE", () => {
@@ -111,8 +124,8 @@ test("reps: not for fixed reps, AMRAP, seconds; phase change clamps to the new r
   assert.equal(suggestReps(entry([S(60, 8)], "8,8+"), t("8,8+")), null);
   assert.equal(suggestReps(entry([S("", 25)], "20-30"), [{ text: "20-30", min: 20, max: 30, amrap: false, unit: "s" }]), null);
   assert.deepEqual(suggestReps(entry([S(20, 10), S(20, 10)], "8-12,8-12"), t("6-8,6-8")).reps, [8, 8]);
-  // bodyweight range (dips) still progresses reps
-  assert.deepEqual(suggestReps(entry([S("", 6), S("", 7)], "6-10,6-10"), t("6-10,6-10")).reps, [7, 8]);
+  // bodyweight range (dips) progresses reps too, once the sets match
+  assert.deepEqual(suggestReps(entry([S("", 7), S("", 7)], "6-10,6-10"), t("6-10,6-10")).reps, [8, 8]);
 });
 
 test("example plan: Copenhagen superset with the single-leg calf raise; new rest times", () => {

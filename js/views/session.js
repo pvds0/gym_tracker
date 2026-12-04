@@ -105,6 +105,7 @@ export function renderSession(root, ctx, week, sid) {
       h("div.ex-last", last ? [h("span.muted", "Last: "), summarizeSets(last.sets, last.unit), h("span.muted", ` · ${fmtDate(last.date, { day: "numeric", month: "short" })}`)] : h("span.muted", "No previous log")),
       sugg?.up ? h("div.ex-up", h("b", `↑ +${fmtKg(sugg.step)} kg`), ` → ${fmtKg(sugg.kg)} kg · all targets hit${resetTo ? ` · reps back to ${resetTo}` : ""}`)
         : repSugg?.up ? h("div.ex-up", h("b", "↑ +1 rep"), ` → ${repSugg.reps.map((r, i) => r ?? ex.sets[i].text).join(",")} · last time ${repSugg.last.join(",")}`)
+        : repSugg?.reason ? h("div.ex-hold", `${repSugg.reason} · last time ${repSugg.last.join(",")}`)
         : sugg?.reason ? h("div.ex-hold", sugg.reason) : null,
       ex.notes ? h("details.ex-notes", h("summary", icon("info", 16), " Notes"), h("p", ex.notes)) : null);
 

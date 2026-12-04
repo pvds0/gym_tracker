@@ -53,11 +53,16 @@ Each exercise is evaluated against **its last logged session**, using the target
 - fixed reps need the number;
 - an AMRAP set (8+) needs at least its target.
 
-**Reps go up by one**, per set, within a rep range: last reps + 1, capped at the top. A set below the bottom of the range resets to the bottom. When the weight goes up, all sets restart at the bottom. This applies to reps only, not to seconds, metres, fixed reps or AMRAP sets.
+**Reps go up by one** within a rep range, but only once every set matches:
+- If last time was uneven (6,4,3) or a set was missing, every set is pre-filled with the best set's reps (6,6,6). The card says "Same reps until every set hits 6".
+- If all sets matched (6,6,6), every set gets one more (7,7,7), capped at the top of the range.
+- Reps below the bottom of the range count as the bottom.
+- When the weight goes up, all sets restart at the bottom.
+- This applies to reps only, not to seconds, metres, fixed reps or AMRAP sets.
 
 **Holds:**
 - *Weight* stays the same after a missed target (the card says which one), when a logged RPE was above the target RPE, in an easier week, and in the session right after an easier week.
-- *Reps* stay the same when a logged RPE was above the target RPE and in an easier week.
+- *Reps* stay the same when a logged RPE was above the target RPE, in an easier week, and until every set matches.
 
 **Step size:** the `Step` column. If blank: +2.5 kg; for dumbbells (Per hand or arm) +1 kg under 10 kg and +2 kg above. `Step 0` disables it.
 

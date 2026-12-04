@@ -172,30 +172,34 @@ export function suggestProgression(last, { deloadNow = false, step = null, per =
 
 /**
  * Reps to pre-fill for each set this time (double progression within a rep range).
- * Per set: last reps + 1, capped at the top of the range; below the bottom -> the bottom.
- * When the weight goes up (weightUp) every range set starts again at the bottom.
- * Only for rep ranges in reps (8-10), not fixed reps, AMRAP sets, seconds or metres.
- * Holds (no +1) in an easier week or when a logged RPE was above target.
- * Returns { reps: [n|null per set], up, last } or null.
+ * Every set has to reach the same reps before the reps go up:
+ * - uneven last time (6,4,3), or a set missing: every set gets the best set's reps (6,6,6);
+ * - all sets equal (6,6,6): every set gets one more (7,7,7), up to the top of the range.
+ * Below the bottom of the range counts as the bottom. When the weight goes up (weightUp)
+ * every set starts again at the bottom. Only for rep ranges in reps (8-10), not fixed reps,
+ * AMRAP sets, seconds or metres. No +1 in an easier week or after a logged RPE above target.
+ * Returns { reps: [n|null per set], up, reason, last } or null.
  */
 export function suggestReps(last, targetsNow, { deloadNow = false, weightUp = false } = {}) {
   if (!last || !last.sets.length || !targetsNow?.length) return null;
+  const isRange = t => t.unit === "reps" && t.min !== null && !t.amrap && t.min < t.max;
+  const idx = targetsNow.map((t, i) => (isRange(t) ? i : -1)).filter(i => i >= 0);
+  if (!idx.length) return null;
+  const done = idx.map(i => Number(last.sets[i]?.reps)).filter(r => r > 0);
+  const best = done.length ? Math.max(...done) : 0;
+  const even = done.length === idx.length && done.every(r => r === best);
   const hold = deloadNow || (last.rpeMax && last.sets.some(s => Number(s.rpe) > last.rpeMax));
-  let up = false, any = false;
-  const reps = targetsNow.map((t, i) => {
-    if (t.unit !== "reps" || t.min === null || t.amrap || t.min === t.max) return null;
-    any = true;
+  let up = false, level = null;
+  const reps = targetsNow.map(t => {
+    if (!isRange(t)) return null;
     if (weightUp) return t.min;
-    const prev = last.sets[i] ?? last.sets[last.sets.length - 1];
-    const r = Number(prev?.reps);
-    if (!(r > 0)) return t.min;
-    if (r < t.min) return t.min;
-    const next = Math.min(hold ? r : r + 1, t.max);
-    if (next > r) up = true;
-    return next;
+    const at = Math.min(Math.max(best, t.min), t.max); // the level to match on every set
+    level ??= at;
+    if (even && !hold && best >= t.min && best < t.max) { up = true; return best + 1; }
+    return at;
   });
-  if (!any) return null;
-  return { reps, up, last: last.sets.map(s => s.reps) };
+  const reason = !weightUp && !even && level ? `Same reps until every set hits ${level}` : "";
+  return { reps, up, reason, last: last.sets.map(s => s.reps) };
 }
 
 /**

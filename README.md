@@ -27,7 +27,7 @@ It's built for a phone in the gym: one hand, big buttons, the exercises stacked 
 
 **Progression, automatically**
 - **Weight:** when every set hits its target (an AMRAP set needs at least its target), next time the weight goes up one step.
-- **Reps:** in a rep range (8-10), each set gets one rep more than last time, until the top. Then the weight goes up and the reps reset.
+- **Reps:** in a rep range (8-10), all sets first have to match: after 6,4,3 you get 6,6,6. Once they match, every set gets one rep more (7,7,7), until the top. Then the weight goes up and the reps reset.
 - **When it holds:** the weight stays the same after a missed target, a logged RPE above the plan, or in an easier week. The card says why.
 - **Easier weeks:** every exercise drops its last set.
 
