@@ -61,3 +61,17 @@ Gym A,Mon,,Pull-ups,,6,2-3,BW,8,90,,"Jump up, 3-5 s down",,2
 ## Errors
 
 Uploading a file with mistakes doesn't load anything. Instead you get a list that points to the row and column of each problem, for example *Row 12 · Reps: "8x" isn't a valid reps value*. Smaller issues, such as an unknown column, load anyway and are listed as notes.
+
+## Excel
+
+`templates/gymboard-template.xlsx` holds the same program in a friendlier form. The app converts an uploaded workbook to this CSV format:
+
+- **Exercises:** read from the sheet named **Exercises**, or else the first sheet with a header row containing `Session` and `Exercise`. The columns are the ones above, matched by name. Empty rows are skipped.
+- **Program sheet:** an optional sheet named **Program**, with labels in column A and values in column B:
+  - `Program name` → `# program:`
+  - `Start date` → `# start:`. A real date cell, `2026-11-16` or `16-11-2026` all work.
+  - `Easier weeks` → `# deload:`
+  - phases in a table under a `Weeks | Name | Note` header row, ending at the first empty row → `# phase:`
+- **Pasted CSV:** if you paste a CSV into Excel, rows above the header that start with `#` are read as settings lines.
+- **Dates by mistake:** Excel turns `8-12` or `1-7` into a date unless the cell is formatted as Text (the template already is). The app detects such dates in the Weeks, Reps, Kg and RPE columns and names the cell to fix.
+

@@ -47,5 +47,5 @@ export function emptyProgram() {
     h("h2", "Load your training program"),
     h("p", "Pick a ready-made program or upload your own CSV. Gymboard turns it into your gym schedule: today's session, every set ready to tick off."),
     h("a.btn.primary.block", { href: "#/settings?templates=1" }, "Choose a template"),
-    h("a.btn.block", { href: "#/settings" }, "Upload my own CSV"));
+    h("a.btn.block", { href: "#/settings" }, "Upload my own (Excel or CSV)"));
 }

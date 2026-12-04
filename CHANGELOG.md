@@ -2,8 +2,9 @@
 
 Each version matches `APP_VERSION` in `js/version.js`; Settings shows the version that's running.
 
-## Planned
-- Import programs from `.xlsx` as well as `.csv`
+## 10 · 2026-12-04
+- **Excel import:** upload a `.xlsx` program. Use the new Excel template, with a Program sheet, an Exercises sheet with dropdowns and tips, and an Example sheet. The workbook is converted to the CSV format on the device. Errors name the sheet and row, and cells Excel turned into dates are detected.
+- Settings: "Upload Excel or CSV" and "Download Excel template".
 
 ## 9 · 2026-12-04
 - **Backup reminder:** a card on Today when your last backup is more than two weeks old and you've logged since (or a week after your first log if you've never made one). One tap downloads the backup; "Later" hides it for 3 days. Settings shows the date of your last backup.

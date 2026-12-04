@@ -100,7 +100,7 @@ All state is one JSON object in `localStorage` (`gymboard.v1`):
 ## Architecture
 
 - **Stack:** static HTML, CSS and ES modules, with no framework, no build step and no runtime dependencies. Charts are hand-drawn SVG and the CSV parser is hand-written.
-- **Pure logic, testable in Node:** `csv.js` (format), `program.js` (weeks and sessions), `stats.js` (history, progression, stats).
+- **Pure logic, testable in Node:** `csv.js` (format), `xlsx.js` (workbook → CSV: a small zip reader using the built-in `DecompressionStream`, plus regex-based XML cell extraction), `program.js` (weeks and sessions), `stats.js` (history, progression, stats).
 - **Views:** the views in `js/views/` render straight to the DOM through a small `h()` helper, and the hash router in `app.js` re-renders on every navigation.
 - **PWA:** `manifest.webmanifest`, plus `sw.js`, which precaches the app shell with `cache: "reload"` so it never stores stale files. The app asks for an update check whenever it comes to the foreground and reloads once when the new version takes over (after leaving the field being typed in). `APP_VERSION` (shown in Settings) and the service worker's `VERSION` are bumped together.
 - **Phone details:** a constant page title ("Gymboard"), PNG icons and an apple-touch-icon so the home-screen icon is right; large tap targets (≥ 48 px), tabular numbers, light and dark themes from the phone setting.
@@ -116,4 +116,5 @@ All state is one JSON object in `localStorage` (`gymboard.v1`):
 | Negatives as a column, shown as 1a/1b | Keeps "reps then negatives" one set, as it's trained. |
 | Catch-up ticks excluded from gym time | Sets ticked the next day otherwise turned into 28-hour sessions. |
 | Templates without weights | Nobody's starting weights are the same; one week of picking weights by feel is enough for the progression to take over. |
+| Excel converted to CSV, not a second format | One parser and one set of rules and error messages; errors map back to the sheet and row. |
 | Schedule stored next to the program, not in the CSV | The same template works for everyone; your days survive uploading a new version of the CSV. |

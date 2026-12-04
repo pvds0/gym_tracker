@@ -184,7 +184,7 @@ export function parseProgram(text, fileName = "") {
 
   const weekNums = [...sessions.flatMap(s => s.rows.flatMap(r => r.weeks || [])), ...meta.phases.flatMap(p => p.weeks), ...meta.deload];
   const program = {
-    name: meta.name || fileName.replace(/\.csv$/i, "") || "My program",
+    name: meta.name || fileName.replace(/\.(csv|xlsx)$/i, "") || "My program",
     start: meta.start || null,
     phases: meta.phases, deload: meta.deload,
     firstWeek: weekNums.length ? Math.min(...weekNums) : 1,

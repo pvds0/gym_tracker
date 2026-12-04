@@ -2,6 +2,7 @@ import { h, icon, fmtDate, toast } from "../dom.js";
 import { APP_VERSION } from "../version.js";
 import { usualDay } from "../program.js";
 import { parseProgram } from "../csv.js";
+import { readXlsx, workbookToCsv } from "../xlsx.js";
 import { getState, activeProgram, addProgram, setActive, deleteProgram, setStart, setSetting, setSessionDay, importJSON, resetAll } from "../store.js";
 import { downloadBackup, keepStoragePermanent, isStoragePermanent } from "../backup.js";
 
@@ -10,7 +11,18 @@ export function renderSettings(root, ctx, query) {
   const program = activeProgram();
   const report = h("div.report");
 
-  async function loadText(text, fileName, { fromTemplate = false } = {}) {
+  /** Upload: .xlsx workbooks are converted to the CSV format first; errors then name the sheet and row. */
+  async function loadFile(f) {
+    if (!/\.xlsx$/i.test(f.name)) return loadText(await f.text(), f.name);
+    try {
+      const { csv, where } = workbookToCsv(await readXlsx(await f.arrayBuffer()));
+      await loadText(csv, f.name, { where });
+    } catch (err) {
+      report.replaceChildren(h("div.banner.error", h("strong", `Couldn't read ${f.name}.`), " ", err.message));
+    }
+  }
+
+  async function loadText(text, fileName, { fromTemplate = false, where = line => `Row ${line}` } = {}) {
     const parsed = parseProgram(text, fileName);
     const { program: p, errors } = parsed;
     // templates have no start date on purpose: they start this week
@@ -18,7 +30,7 @@ export function renderSettings(root, ctx, query) {
     report.replaceChildren();
     if (errors.length) {
       report.append(h("div.banner.error", h("strong", `Couldn't load ${fileName || "the file"}.`), ` Fix ${errors.length === 1 ? "this" : "these"} and upload again:`),
-        h("ul.issues", errors.map(e => h("li", h("b", `Row ${e.line}${e.column ? ` · ${e.column}` : ""}: `), e.message))));
+        h("ul.issues", errors.map(e => h("li", h("b", `${where(e.line)}${e.column ? ` · ${e.column}` : ""}: `), e.message))));
       return;
     }
     const existing = state.programs.find(x => x.name === p.name);
@@ -33,7 +45,7 @@ export function renderSettings(root, ctx, query) {
     toast(`Loaded "${p.name}"${warnings.length ? ` · ${warnings.length} note${warnings.length > 1 ? "s" : ""}` : ""}`);
     if (warnings.length) {
       ctx.rerender();
-      document.querySelector(".report")?.append(h("div.banner.info", h("strong", "Loaded, with notes:")), h("ul.issues", warnings.map(w => h("li", h("b", `Row ${w.line}${w.column ? ` · ${w.column}` : ""}: `), w.message))));
+      document.querySelector(".report")?.append(h("div.banner.info", h("strong", "Loaded, with notes:")), h("ul.issues", warnings.map(w => h("li", h("b", `${where(w.line)}${w.column ? ` · ${w.column}` : ""}: `), w.message))));
     } else location.hash = "#/today";
   }
   async function loadTemplate(t) {
@@ -42,7 +54,8 @@ export function renderSettings(root, ctx, query) {
     catch { toast("Couldn't load the template (are you offline?)"); }
   }
 
-  const file = h("input", { type: "file", accept: ".csv,text/csv", hidden: true, onchange: async e => { const f = e.target.files[0]; if (f) await loadText(await f.text(), f.name); e.target.value = ""; } });
+  const file = h("input", { type: "file", accept: ".csv,.xlsx,text/csv,application/vnd.openxmlformats-officedocument.spreadsheetml.sheet", hidden: true,
+    onchange: async e => { const f = e.target.files[0]; if (f) await loadFile(f); e.target.value = ""; } });
   const restore = h("input", { type: "file", accept: ".json,application/json", hidden: true, onchange: async e => {
     const f = e.target.files[0]; e.target.value = ""; if (!f) return;
     if (!confirm("Restoring replaces everything on this device with the backup. Continue?")) return;
@@ -74,9 +87,10 @@ export function renderSettings(root, ctx, query) {
 
   root.append(h("section.card",
     h("h3.card-title", "Your own program"),
-    h("p.card-sub", "Upload a CSV in the Gymboard format. Uploading a file with the same program name updates it and keeps your logs. A template's CSV is a good starting point."),
-    h("button.btn.primary.block", { type: "button", onclick: () => file.click() }, icon("upload", 18), " Upload CSV"),
-    h("a.btn.link", { href: "templates/blank.csv", download: "gymboard-blank.csv" }, icon("download", 16), " Download blank CSV"),
+    h("p.card-sub", "Fill in the Excel template, or write a CSV, and upload it. Uploading a file with the same program name updates it and keeps your logs."),
+    h("button.btn.primary.block", { type: "button", onclick: () => file.click() }, icon("upload", 18), " Upload Excel or CSV"),
+    h("a.btn.block", { href: "templates/gymboard-template.xlsx", download: "gymboard-template.xlsx" }, icon("download", 18), " Download Excel template"),
+    h("a.btn.link", { href: "templates/blank.csv", download: "gymboard-blank.csv" }, icon("download", 16), " Download example CSV"),
     file, report));
 
   root.append(h("section.card",

@@ -14,7 +14,7 @@ It's built for a phone in the gym: one hand, big buttons, the exercises stacked 
 
 **Programs and schedule**
 - **17 templates:** 8-week programs for hypertrophy, powerlifting, powerbuilding, athletics and hybrid training (3, 4 or 5 days each) and push/pull/legs (3 or 6 days).
-- **Your own program:** upload a CSV; uploading it again later updates it and keeps your logs.
+- **Your own program:** fill in the Excel template (or write a CSV) and upload it; uploading it again later updates it and keeps your logs.
 - **Your schedule:** choose the weekday for each session, or move one session to another day for a single week.
 
 **In the gym**
@@ -80,6 +80,16 @@ The templates contain no weights. In week 1, pick weights that feel like RPE 7; 
 
 ## Writing a program
 
+### With the Excel template (easiest)
+1. Download [`templates/gymboard-template.xlsx`](templates/gymboard-template.xlsx), or use Settings → **Download Excel template**.
+2. **Program sheet:** name, and optionally a start date, easier weeks and phases.
+3. **Exercises sheet:** one row per exercise. Hover over a column title for what goes in it; the **Example** sheet shows a filled-in program.
+4. Save it and upload it with Settings → **Upload Excel or CSV**.
+
+The app converts the workbook to the CSV format below, right on your phone. Mistakes are listed by sheet and row, for example *Exercises sheet, row 4 · Reps*. The template formats every cell as Text so Excel can't turn `8-12` into a date; if a cell does get turned into a date anyway, the app says so.
+
+### As a CSV
+
 A program is one CSV file: a few optional settings lines, then one row per exercise per range of weeks.
 
 ```csv
@@ -95,6 +105,7 @@ Pull day,Thu,,Pull-ups,,4,3-5,BW,8,90,,,,1
 ```
 
 - **[CSV format reference](docs/csv-format.md):** every column and setting, with examples.
+- **[`templates/gymboard-template.xlsx`](templates/gymboard-template.xlsx):** the Excel template.
 - **[`templates/blank.csv`](templates/blank.csv):** a small example that uses every column.
 - **[`templates/`](templates/):** the 17 programs above, ready to copy.
 
@@ -113,19 +124,21 @@ To change a program, edit the CSV and upload it again. A file with the same `# p
 No dependencies and no build step: plain HTML, CSS and JavaScript modules.
 
 ```bash
-npm test           # parser, progression, stats and template tests (Node ≥ 20)
+npm test           # parser, xlsx, progression, stats and template tests (Node ≥ 20)
 ```
 
 ```
 index.html, css/app.css      page shell and styles
 js/app.js                    router, wake lock, update handling
 js/csv.js                    CSV → program (format + validation)
+js/xlsx.js                   .xlsx → CSV (reads the workbook in the browser, no library)
 js/program.js                weeks, dates, phases, sessions for a given week
 js/stats.js                  history, progression, e1RM, volume, durations
 js/store.js                  state in localStorage, backup/restore
 js/timer.js, js/charts.js    rest timer, SVG charts
 js/views/                    one module per screen
-templates/                   program templates + index.json (listed in Settings)
+templates/                   program templates + index.json (listed in Settings), Excel template
+tools/make_xlsx_template.py  rebuilds the Excel template and its test fixture (needs openpyxl)
 sw.js, manifest.webmanifest  offline support and install metadata
 ```
 
